@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transkrip Video</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Transkrip Video</h1>
+    <span id="engine-badge" class="badge">memeriksa Chrome…</span>
+    <span id="net-badge" class="badge"></span>
+  </header>
+
+  <main class="layout">
+    <!-- ============ PANEL KIRI ============ -->
+    <section class="panel left">
+      <label id="drop" class="drop" for="file">
+        <input type="file" id="file" accept="video/*,audio/*,.mkv,.m4a,.opus">
+        <strong>Pilih atau seret file video/audio ke sini</strong>
+        <span class="muted">mp4, webm, mkv, mp3, m4a, wav … File tidak diunggah ke mana pun.</span>
+      </label>
+      <div id="file-info" class="file-info" hidden></div>
+
+      <div id="restore-banner" class="banner" hidden>
+        <span id="restore-text"></span>
+        <button id="btn-restore" class="btn small">Pulihkan</button>
+        <button id="btn-restore-skip" class="btn small ghost">Abaikan</button>
+      </div>
+
+      <video id="preview" controls preload="metadata" hidden></video>
+
+      <fieldset class="settings">
+        <legend>Pengaturan</legend>
+
+        <label>Bahasa
+          <select id="lang">
+            <option value="id-ID" selected>Indonesia (id-ID)</option>
+            <option value="en-US">English US (en-US)</option>
+            <option value="en-GB">English UK (en-GB)</option>
+            <option value="jv-ID">Jawa (jv-ID)</option>
+            <option value="su-ID">Sunda (su-ID)</option>
+            <option value="ms-MY">Melayu (ms-MY)</option>
+            <option value="ar-SA">Arab (ar-SA)</option>
+            <option value="ja-JP">Jepang (ja-JP)</option>
+          </select>
+        </label>
+
+        <label>Mesin
+          <select id="mode">
+            <option value="auto" selected>Otomatis: offline jika paket bahasa ada</option>
+            <option value="local">Offline saja (on-device)</option>
+            <option value="cloud">Online (server Google)</option>
+          </select>
+        </label>
+
+        <div class="offline-row">
+          <span id="offline-status" class="muted">—</span>
+          <button id="btn-install" class="btn small" hidden>Siapkan sekarang</button>
+        </div>
+
+        <div class="grid2">
+          <label>Kecepatan
+            <select id="speed">
+              <option value="1" selected>1× (paling akurat)</option>
+              <option value="1.25">1,25×</option>
+              <option value="1.5">1,5× (kurang akurat)</option>
+            </select>
+          </label>
+          <label>Jalur paralel
+            <select id="lanes">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+              <option value="6">6</option>
+            </select>
+          </label>
+          <label>Mulai dari
+            <input id="t-start" type="text" placeholder="00:00" autocomplete="off">
+          </label>
+          <label>Sampai
+            <input id="t-end" type="text" placeholder="akhir" autocomplete="off">
+          </label>
+        </div>
+        <p class="hint">Jalur paralel membagi file menjadi beberapa bagian yang ditranskrip bersamaan
+          (4 jalur ≈ 4× lebih cepat; tiap jalur minimal 1 menit). Untuk mempercepat, tambah jalur, bukan kecepatan. Format waktu: <code>mm:ss</code> atau <code>jj:mm:ss</code>.</p>
+      </fieldset>
+
+      <div class="controls">
+        <button id="btn-start" class="btn primary" disabled>▶ Mulai transkrip</button>
+        <button id="btn-pause" class="btn" disabled>⏸ Jeda</button>
+        <button id="btn-stop" class="btn danger" disabled>■ Selesai</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress"><div id="progress-bar"></div></div>
+        <div id="progress-text" class="muted">Belum ada proses.</div>
+        <ul id="lane-list" class="lane-list"></ul>
+      </div>
+
+      <div id="msg" class="msg" hidden></div>
+    </section>
+
+    <!-- ============ PANEL KANAN ============ -->
+    <section class="panel right">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Cari di transkrip…">
+        <span id="count" class="muted">0 baris</span>
+        <span class="spacer"></span>
+        <select id="export-format" title="Format ekspor">
+          <option value="txt-time">TXT + waktu</option>
+          <option value="txt">TXT polos</option>
+          <option value="md">Markdown</option>
+          <option value="srt">SRT (subtitle)</option>
+          <option value="vtt">VTT (subtitle)</option>
+          <option value="json">JSON (bisa diimpor lagi)</option>
+        </select>
+        <button id="btn-export" class="btn small">⬇ Unduh</button>
+        <button id="btn-copy" class="btn small ghost">Salin</button>
+        <label class="btn small ghost">Impor JSON<input id="import" type="file" accept=".json,application/json" hidden></label>
+        <button id="btn-clear" class="btn small ghost">Kosongkan</button>
+      </div>
+
+      <div id="confirm" class="banner warn" hidden>
+        <span id="confirm-text"></span>
+        <button id="btn-confirm-yes" class="btn small danger">Ya</button>
+        <button id="btn-confirm-no" class="btn small ghost">Batal</button>
+      </div>
+
+      <ol id="transcript" class="transcript"></ol>
+      <div id="empty" class="empty">
+        <p>Transkrip akan muncul di sini.</p>
+        <p class="muted">Klik waktu <span class="ts-demo">[01:23]</span> untuk melompat ke bagian video itu.
+          Teks bisa langsung diedit; perubahan tersimpan otomatis di browser.</p>
+      </div>
+      <div id="live" class="live"></div>
+    </section>
+  </main>
+
+  <footer class="foot muted">
+    Memakai Web Speech API Chrome. Mode offline butuh paket bahasa on-device yang sudah diunduh (sekali, saat online).
+    Biarkan tab ini terbuka selama proses berjalan.
+  </footer>
+
+  <script src="js/util.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
