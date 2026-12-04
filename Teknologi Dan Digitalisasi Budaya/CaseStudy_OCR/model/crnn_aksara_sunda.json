@@ -1,0 +1,169 @@
+{
+ "langkah": 3340,
+ "menit": 20.057441516717276,
+ "contoh": 106880,
+ "tanggal": "2026-12-03",
+ "karakter": [
+  " ",
+  "(",
+  ")",
+  ":",
+  ";",
+  "|",
+  "ᮀ",
+  "ᮁ",
+  "ᮂ",
+  "ᮃ",
+  "ᮄ",
+  "ᮅ",
+  "ᮆ",
+  "ᮇ",
+  "ᮈ",
+  "ᮉ",
+  "ᮊ",
+  "ᮋ",
+  "ᮌ",
+  "ᮍ",
+  "ᮎ",
+  "ᮏ",
+  "ᮐ",
+  "ᮑ",
+  "ᮒ",
+  "ᮓ",
+  "ᮔ",
+  "ᮕ",
+  "ᮖ",
+  "ᮗ",
+  "ᮘ",
+  "ᮙ",
+  "ᮚ",
+  "ᮛ",
+  "ᮜ",
+  "ᮝ",
+  "ᮞ",
+  "ᮟ",
+  "ᮠ",
+  "ᮡ",
+  "ᮢ",
+  "ᮣ",
+  "ᮤ",
+  "ᮥ",
+  "ᮦ",
+  "ᮧ",
+  "ᮨ",
+  "ᮩ",
+  "᮪",
+  "ᮮ",
+  "ᮯ",
+  "᮰",
+  "᮱",
+  "᮲",
+  "᮳",
+  "᮴",
+  "᮵",
+  "᮶",
+  "᮷",
+  "᮸",
+  "᮹"
+ ],
+ "log": [
+  {
+   "langkah": 250,
+   "menit": 1.6,
+   "loss": 2.946,
+   "CER val dirusak": 0.4642,
+   "CER val bersih": 0.4177
+  },
+  {
+   "langkah": 500,
+   "menit": 3.1,
+   "loss": 0.403,
+   "CER val dirusak": 0.134,
+   "CER val bersih": 0.1344
+  },
+  {
+   "langkah": 750,
+   "menit": 4.6,
+   "loss": 0.184,
+   "CER val dirusak": 0.0579,
+   "CER val bersih": 0.0482
+  },
+  {
+   "langkah": 1000,
+   "menit": 6.1,
+   "loss": 0.132,
+   "CER val dirusak": 0.0385,
+   "CER val bersih": 0.026
+  },
+  {
+   "langkah": 1250,
+   "menit": 7.6,
+   "loss": 0.12,
+   "CER val dirusak": 0.029,
+   "CER val bersih": 0.0139
+  },
+  {
+   "langkah": 1500,
+   "menit": 9.2,
+   "loss": 0.08,
+   "CER val dirusak": 0.0215,
+   "CER val bersih": 0.0098
+  },
+  {
+   "langkah": 1750,
+   "menit": 10.7,
+   "loss": 0.061,
+   "CER val dirusak": 0.0149,
+   "CER val bersih": 0.0062
+  },
+  {
+   "langkah": 2000,
+   "menit": 12.3,
+   "loss": 0.049,
+   "CER val dirusak": 0.0176,
+   "CER val bersih": 0.0046
+  },
+  {
+   "langkah": 2250,
+   "menit": 13.8,
+   "loss": 0.033,
+   "CER val dirusak": 0.0113,
+   "CER val bersih": 0.0021
+  },
+  {
+   "langkah": 2500,
+   "menit": 15.3,
+   "loss": 0.031,
+   "CER val dirusak": 0.0106,
+   "CER val bersih": 0.0025
+  },
+  {
+   "langkah": 2750,
+   "menit": 16.7,
+   "loss": 0.034,
+   "CER val dirusak": 0.0102,
+   "CER val bersih": 0.0028
+  },
+  {
+   "langkah": 3000,
+   "menit": 18.1,
+   "loss": 0.026,
+   "CER val dirusak": 0.0086,
+   "CER val bersih": 0.002
+  },
+  {
+   "langkah": 3250,
+   "menit": 19.5,
+   "loss": 0.027,
+   "CER val dirusak": 0.0084,
+   "CER val bersih": 0.002
+  },
+  {
+   "langkah": 3340,
+   "menit": 20.1,
+   "loss": 0.026,
+   "CER val dirusak": 0.0081,
+   "CER val bersih": 0.0016
+  }
+ ]
+}

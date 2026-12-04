@@ -1,0 +1,476 @@
+{
+  "judul": "Kamus Pegon – Latin Sunda – Aksara Sunda – Indonesia (catatan fikih hlm. 5)",
+  "sumber": "Disusun dari transkripsi manual foto IMG_20261129_081155.jpg; entri yakin=false perlu verifikasi",
+  "kolom": {
+    "pegon": "ejaan Pegon sesuai penulis",
+    "latin": "ejaan Latin Sunda / transliterasi lafaz Arab",
+    "aksara_sunda": "hasil aturan alih aksara (bagian 3)",
+    "bahasa": "su = Sunda, ar = lafaz Arab",
+    "indonesia": "arti",
+    "kelas": "n, v, adj, num, pron, prep, konj, part",
+    "yakin": "bacaan tulisan tangan sudah pasti?",
+    "catatan": "keterangan"
+  },
+  "entri": [
+    {
+      "pegon": "فقيه",
+      "latin": "fiqih",
+      "aksara_sunda": "ᮖᮤᮋᮤᮂ",
+      "bahasa": "su",
+      "indonesia": "fikih",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": "serapan Arab"
+    },
+    {
+      "pegon": "اي",
+      "latin": "ieu",
+      "aksara_sunda": "ᮄᮉ",
+      "bahasa": "su",
+      "indonesia": "ini",
+      "kelas": "pron",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "فصل",
+      "latin": "pasal",
+      "aksara_sunda": "ᮕᮞᮜ᮪",
+      "bahasa": "su",
+      "indonesia": "pasal",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": "serapan Arab (fasl); ditulis dengan ف"
+    },
+    {
+      "pegon": "مرتيلاكن",
+      "latin": "nétélakeun",
+      "aksara_sunda": "ᮔᮦᮒᮦᮜᮊᮩᮔ᮪",
+      "bahasa": "su",
+      "indonesia": "menerangkan",
+      "kelas": "v",
+      "yakin": false,
+      "catatan": "ejaan tulisan tangan belum pasti; lazim \"Ieu pasal nétélakeun ...\""
+    },
+    {
+      "pegon": "حدث",
+      "latin": "hadas",
+      "aksara_sunda": "ᮠᮓᮞ᮪",
+      "bahasa": "su",
+      "indonesia": "hadas",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": "serapan Arab (hadats)"
+    },
+    {
+      "pegon": "اري",
+      "latin": "ari",
+      "aksara_sunda": "ᮃᮛᮤ",
+      "bahasa": "su",
+      "indonesia": "adapun",
+      "kelas": "part",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "ايت",
+      "latin": "éta",
+      "aksara_sunda": "ᮆᮒ",
+      "bahasa": "su",
+      "indonesia": "itu",
+      "kelas": "pron",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "كابكي",
+      "latin": "kabagi",
+      "aksara_sunda": "ᮊᮘᮌᮤ",
+      "bahasa": "su",
+      "indonesia": "terbagi",
+      "kelas": "v",
+      "yakin": true,
+      "catatan": "bunyi g ditulis ك"
+    },
+    {
+      "pegon": "دوا",
+      "latin": "dua",
+      "aksara_sunda": "ᮓᮥᮃ",
+      "bahasa": "su",
+      "indonesia": "dua",
+      "kelas": "num",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "بكيان",
+      "latin": "bagian",
+      "aksara_sunda": "ᮘᮌᮤᮃᮔ᮪",
+      "bahasa": "su",
+      "indonesia": "bagian",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": "bunyi g ditulis ك"
+    },
+    {
+      "pegon": "لتيك",
+      "latin": "leutik",
+      "aksara_sunda": "ᮜᮩᮒᮤᮊ᮪",
+      "bahasa": "su",
+      "indonesia": "kecil",
+      "kelas": "adj",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "كدي",
+      "latin": "gedé",
+      "aksara_sunda": "ᮌᮨᮓᮦ",
+      "bahasa": "su",
+      "indonesia": "besar",
+      "kelas": "adj",
+      "yakin": true,
+      "catatan": "bunyi g ditulis ك"
+    },
+    {
+      "pegon": "ۑايت",
+      "latin": "nyaéta",
+      "aksara_sunda": "ᮑᮆᮒ",
+      "bahasa": "su",
+      "indonesia": "yaitu",
+      "kelas": "part",
+      "yakin": true,
+      "catatan": "nya ditulis ۑ (titik tiga di bawah)"
+    },
+    {
+      "pegon": "فركرا",
+      "latin": "perkara",
+      "aksara_sunda": "ᮕᮨᮁᮊᮛ",
+      "bahasa": "su",
+      "indonesia": "perkara",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "انو",
+      "latin": "anu",
+      "aksara_sunda": "ᮃᮔᮥ",
+      "bahasa": "su",
+      "indonesia": "yang",
+      "kelas": "part",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "ڠوجبكن",
+      "latin": "ngawajibkeun",
+      "aksara_sunda": "ᮍᮝᮏᮤᮘ᮪ᮊᮩᮔ᮪",
+      "bahasa": "su",
+      "indonesia": "mewajibkan",
+      "kelas": "v",
+      "yakin": true,
+      "catatan": "ditulis tanpa alif sesudah ڠ"
+    },
+    {
+      "pegon": "كان",
+      "latin": "kana",
+      "aksara_sunda": "ᮊᮔ",
+      "bahasa": "su",
+      "indonesia": "kepada",
+      "kelas": "prep",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "وضو",
+      "latin": "wudu",
+      "aksara_sunda": "ᮝᮥᮓᮥ",
+      "bahasa": "su",
+      "indonesia": "wudu",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": "serapan Arab"
+    },
+    {
+      "pegon": "ادوس",
+      "latin": "adus",
+      "aksara_sunda": "ᮃᮓᮥᮞ᮪",
+      "bahasa": "su",
+      "indonesia": "mandi",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "فرض",
+      "latin": "fardu",
+      "aksara_sunda": "ᮖᮁᮓᮥ",
+      "bahasa": "su",
+      "indonesia": "fardu (wajib)",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": "serapan Arab"
+    },
+    {
+      "pegon": "ايا",
+      "latin": "aya",
+      "aksara_sunda": "ᮃᮚ",
+      "bahasa": "su",
+      "indonesia": "ada",
+      "kelas": "v",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "كنف",
+      "latin": "genep",
+      "aksara_sunda": "ᮌᮨᮔᮨᮕ᮪",
+      "bahasa": "su",
+      "indonesia": "enam",
+      "kelas": "num",
+      "yakin": false,
+      "catatan": "g ditulis ك, p ditulis ف; perlu verifikasi"
+    },
+    {
+      "pegon": "نية",
+      "latin": "niat",
+      "aksara_sunda": "ᮔᮤᮃᮒ᮪",
+      "bahasa": "su",
+      "indonesia": "niat",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": "serapan Arab"
+    },
+    {
+      "pegon": "نلك",
+      "latin": "nalika",
+      "aksara_sunda": "ᮔᮜᮤᮊ",
+      "bahasa": "su",
+      "indonesia": "ketika",
+      "kelas": "konj",
+      "yakin": false,
+      "catatan": "perlu verifikasi"
+    },
+    {
+      "pegon": "ڠومبه",
+      "latin": "ngumbah",
+      "aksara_sunda": "ᮍᮥᮙ᮪ᮘᮂ",
+      "bahasa": "su",
+      "indonesia": "membasuh",
+      "kelas": "v",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "بڠة",
+      "latin": "beungeut",
+      "aksara_sunda": "ᮘᮩᮍᮩᮒ᮪",
+      "bahasa": "su",
+      "indonesia": "muka",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "كولا",
+      "latin": "kula",
+      "aksara_sunda": "ᮊᮥᮜ",
+      "bahasa": "su",
+      "indonesia": "saya (hormat)",
+      "kelas": "pron",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "ڠلڠتكن",
+      "latin": "ngaleungitkeun",
+      "aksara_sunda": "ᮍᮜᮩᮍᮤᮒ᮪ᮊᮩᮔ᮪",
+      "bahasa": "su",
+      "indonesia": "menghilangkan",
+      "kelas": "v",
+      "yakin": true,
+      "catatan": "ditulis tanpa ي"
+    },
+    {
+      "pegon": "كرن",
+      "latin": "karana",
+      "aksara_sunda": "ᮊᮛᮔ",
+      "bahasa": "su",
+      "indonesia": "karena",
+      "kelas": "konj",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "ڠونڠكن",
+      "latin": "ngawenangkeun",
+      "aksara_sunda": "ᮍᮝᮨᮔᮀᮊᮩᮔ᮪",
+      "bahasa": "su",
+      "indonesia": "membolehkan",
+      "kelas": "v",
+      "yakin": false,
+      "catatan": "perlu verifikasi"
+    },
+    {
+      "pegon": "صلاة",
+      "latin": "salat",
+      "aksara_sunda": "ᮞᮜᮒ᮪",
+      "bahasa": "su",
+      "indonesia": "salat",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": "serapan Arab"
+    },
+    {
+      "pegon": "سو٢چي",
+      "latin": "susuci",
+      "aksara_sunda": "ᮞᮥᮞᮥᮎᮤ",
+      "bahasa": "su",
+      "indonesia": "bersuci",
+      "kelas": "v",
+      "yakin": true,
+      "catatan": "angka ٢ = tanda kata ulang (su-suci)"
+    },
+    {
+      "pegon": "تنا",
+      "latin": "tina",
+      "aksara_sunda": "ᮒᮤᮔ",
+      "bahasa": "su",
+      "indonesia": "dari",
+      "kelas": "prep",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "نويت",
+      "latin": "nawaitu",
+      "aksara_sunda": "ᮔᮝᮄᮒᮥ",
+      "bahasa": "ar",
+      "indonesia": "aku berniat",
+      "kelas": "v",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "رفع",
+      "latin": "raf'a",
+      "aksara_sunda": "ᮛᮖ",
+      "bahasa": "ar",
+      "indonesia": "mengangkat (menghilangkan)",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "الحدث",
+      "latin": "al-hadatsi",
+      "aksara_sunda": "ᮃᮜ᮪ᮠᮓᮞᮤ",
+      "bahasa": "ar",
+      "indonesia": "hadas",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "الاصغر",
+      "latin": "al-ashghari",
+      "aksara_sunda": "ᮃᮜᮞ᮪ᮌᮛᮤ",
+      "bahasa": "ar",
+      "indonesia": "kecil",
+      "kelas": "adj",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "فرضا",
+      "latin": "fardhan",
+      "aksara_sunda": "ᮖᮁᮓᮔ᮪",
+      "bahasa": "ar",
+      "indonesia": "sebagai fardu",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "لله",
+      "latin": "lillahi",
+      "aksara_sunda": "ᮜᮤᮜ᮪ᮜᮠᮤ",
+      "bahasa": "ar",
+      "indonesia": "karena Allah",
+      "kelas": "prep",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "تعالى",
+      "latin": "ta'ala",
+      "aksara_sunda": "ᮒᮃᮜ",
+      "bahasa": "ar",
+      "indonesia": "Yang Mahatinggi",
+      "kelas": "adj",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "استباحة",
+      "latin": "istibahata",
+      "aksara_sunda": "ᮄᮞ᮪ᮒᮤᮘᮠᮒ",
+      "bahasa": "ar",
+      "indonesia": "dibolehkannya",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "الصلاة",
+      "latin": "ash-shalati",
+      "aksara_sunda": "ᮃᮞ᮪ᮞᮜᮒᮤ",
+      "bahasa": "ar",
+      "indonesia": "salat",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "الوضوء",
+      "latin": "al-wudhu'a",
+      "aksara_sunda": "ᮃᮜ᮪ᮝᮥᮓᮥᮃ",
+      "bahasa": "ar",
+      "indonesia": "wudu",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "الطهارة",
+      "latin": "ath-thaharata",
+      "aksara_sunda": "ᮃᮒ᮪ᮒᮠᮛᮒ",
+      "bahasa": "ar",
+      "indonesia": "bersuci",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "عن",
+      "latin": "'an",
+      "aksara_sunda": "ᮃᮔ᮪",
+      "bahasa": "ar",
+      "indonesia": "dari",
+      "kelas": "prep",
+      "yakin": true,
+      "catatan": ""
+    },
+    {
+      "pegon": "الله",
+      "latin": "Allah",
+      "aksara_sunda": "ᮃᮜ᮪ᮜᮂ",
+      "bahasa": "ar",
+      "indonesia": "Allah",
+      "kelas": "n",
+      "yakin": true,
+      "catatan": ""
+    }
+  ]
+}

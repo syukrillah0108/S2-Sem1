@@ -1,0 +1,201 @@
+{
+  "model": "crnn_aksara_sunda.pt",
+  "kamus": "kamus_pegon_sunda.json",
+  "tingkat_foto": {
+    "ringan": {
+      "cer_aksara": 0.0,
+      "baris_tersegmentasi": 11,
+      "ukuran": "1800×1010"
+    },
+    "sedang": {
+      "cer_aksara": 0.0,
+      "baris_tersegmentasi": 11,
+      "ukuran": "1080×606"
+    },
+    "berat": {
+      "cer_aksara": 0.0161,
+      "baris_tersegmentasi": 11,
+      "ukuran": "810×454"
+    },
+    "sangat berat": {
+      "cer_aksara": 0.0613,
+      "baris_tersegmentasi": 11,
+      "ukuran": "684×384"
+    },
+    "ekstrem": {
+      "cer_aksara": 0.9855,
+      "baris_tersegmentasi": 2,
+      "ukuran": "594×333"
+    }
+  },
+  "hasil": {
+    "ringan": {
+      "cer_aksara_ocr": 0.0,
+      "cer_aksara_koreksi": 0.0,
+      "cer_latin": 0.0,
+      "log_koreksi": [],
+      "baris": [
+        {
+          "ocr": "ᮖᮤᮋᮤᮂ |᮵|",
+          "koreksi": "ᮖᮤᮋᮤᮂ |᮵|",
+          "latin": "fiqih 5",
+          "glos": "fikih 5"
+        },
+        {
+          "ocr": "(ᮄᮉ ᮕᮞᮜ᮪ ᮔᮦᮒᮦᮜᮊᮩᮔ᮪ ᮠᮓᮞ᮪)",
+          "koreksi": "(ᮄᮉ ᮕᮞᮜ᮪ ᮔᮦᮒᮦᮜᮊᮩᮔ᮪ ᮠᮓᮞ᮪)",
+          "latin": "(ieu pasal nétélakeun hadas)",
+          "glos": "( ini pasal menerangkan hadas )"
+        },
+        {
+          "ocr": "ᮃᮛᮤ ᮠᮓᮞ᮪ ᮆᮒ ᮊᮘᮌᮤ ᮓᮥᮃ ᮘᮌᮤᮃᮔ᮪ (|᮱|) ᮠᮓᮞ᮪ ᮜᮩᮒᮤᮊ᮪ (|᮲|) ᮠᮓᮞ᮪ ᮌᮨᮓᮦ",
+          "koreksi": "ᮃᮛᮤ ᮠᮓᮞ᮪ ᮆᮒ ᮊᮘᮌᮤ ᮓᮥᮃ ᮘᮌᮤᮃᮔ᮪ (|᮱|) ᮠᮓᮞ᮪ ᮜᮩᮒᮤᮊ᮪ (|᮲|) ᮠᮓᮞ᮪ ᮌᮨᮓᮦ",
+          "latin": "ari hadas éta kabagi dua bagian (1) hadas leutik (2) hadas gedé",
+          "glos": "adapun hadas itu terbagi dua bagian ( 1 ) hadas kecil ( 2 ) hadas besar"
+        },
+        {
+          "ocr": "ᮃᮛᮤ ᮠᮓᮞ᮪ ᮜᮩᮒᮤᮊ᮪ ᮑᮆᮒ ᮕᮨᮁᮊᮛ ᮃᮔᮥ ᮍᮝᮏᮤᮘ᮪ᮊᮩᮔ᮪ ᮊᮔ ᮝᮥᮓᮥ: ᮃᮛᮤ ᮠᮓᮞ᮪ ᮌᮨᮓᮦ ᮑᮆᮒ",
+          "koreksi": "ᮃᮛᮤ ᮠᮓᮞ᮪ ᮜᮩᮒᮤᮊ᮪ ᮑᮆᮒ ᮕᮨᮁᮊᮛ ᮃᮔᮥ ᮍᮝᮏᮤᮘ᮪ᮊᮩᮔ᮪ ᮊᮔ ᮝᮥᮓᮥ: ᮃᮛᮤ ᮠᮓᮞ᮪ ᮌᮨᮓᮦ ᮑᮆᮒ",
+          "latin": "ari hadas leutik nyaéta perkara anu ngawajibkeun kana wudu: ari hadas gedé nyaéta",
+          "glos": "adapun hadas kecil yaitu perkara yang mewajibkan kepada wudu : adapun hadas besar yaitu"
+        },
+        {
+          "ocr": "ᮕᮨᮁᮊᮛ ᮃᮔᮥ ᮍᮝᮏᮤᮘ᮪ᮊᮩᮔ᮪ ᮊᮔ ᮃᮓᮥᮞ᮪; (ᮄᮉ ᮕᮞᮜ᮪ ᮔᮦᮒᮦᮜᮊᮩᮔ᮪ ᮝᮥᮓᮥ)",
+          "koreksi": "ᮕᮨᮁᮊᮛ ᮃᮔᮥ ᮍᮝᮏᮤᮘ᮪ᮊᮩᮔ᮪ ᮊᮔ ᮃᮓᮥᮞ᮪; (ᮄᮉ ᮕᮞᮜ᮪ ᮔᮦᮒᮦᮜᮊᮩᮔ᮪ ᮝᮥᮓᮥ)",
+          "latin": "perkara anu ngawajibkeun kana adus; (ieu pasal nétélakeun wudu)",
+          "glos": "perkara yang mewajibkan kepada mandi ; ( ini pasal menerangkan wudu )"
+        },
+        {
+          "ocr": "ᮃᮛᮤ ᮖᮁᮓᮥ ᮝᮥᮓᮥ ᮑᮆᮒ ᮃᮚ ᮌᮨᮔᮨᮕ᮪ ᮕᮨᮁᮊᮛ (|᮱|) ᮔᮤᮃᮒ᮪ ᮔᮜᮤᮊ ᮍᮥᮙ᮪ᮘᮂ ᮘᮩᮍᮩᮒ᮪",
+          "koreksi": "ᮃᮛᮤ ᮖᮁᮓᮥ ᮝᮥᮓᮥ ᮑᮆᮒ ᮃᮚ ᮌᮨᮔᮨᮕ᮪ ᮕᮨᮁᮊᮛ (|᮱|) ᮔᮤᮃᮒ᮪ ᮔᮜᮤᮊ ᮍᮥᮙ᮪ᮘᮂ ᮘᮩᮍᮩᮒ᮪",
+          "latin": "ari fardu wudu nyaéta aya genep perkara (1) niat nalika ngumbah beungeut",
+          "glos": "adapun fardu (wajib) wudu yaitu ada enam perkara ( 1 ) niat ketika membasuh muka"
+        },
+        {
+          "ocr": "(|᮱|) ᮔᮝᮄᮒᮥ ᮛᮖ ᮃᮜ᮪ᮠᮓᮞᮤ ᮃᮜᮞ᮪ᮌᮛᮤ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮍᮜᮩᮍᮤᮒ᮪ᮊᮩᮔ᮪ ᮠᮓᮞ᮪",
+          "koreksi": "(|᮱|) ᮔᮝᮄᮒᮥ ᮛᮖ ᮃᮜ᮪ᮠᮓᮞᮤ ᮃᮜᮞ᮪ᮌᮛᮤ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮍᮜᮩᮍᮤᮒ᮪ᮊᮩᮔ᮪ ᮠᮓᮞ᮪",
+          "latin": "(1) nawaitu rafa alhadasi alasgari fardan lillahi taala: niat kula ngaleungitkeun hadas",
+          "glos": "( 1 ) aku berniat mengangkat (menghilangkan) hadas kecil sebagai fardu karena Allah Yang Mahatinggi : niat saya (hormat) menghilangkan hadas"
+        },
+        {
+          "ocr": "ᮜᮩᮒᮤᮊ᮪ ᮖᮁᮓᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮲|) ᮔᮝᮄᮒᮥ ᮄᮞ᮪ᮒᮤᮘᮠᮒ ᮃᮞ᮪ᮞᮜᮒᮤ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮍᮝᮨᮔᮀᮊᮩᮔ᮪",
+          "koreksi": "ᮜᮩᮒᮤᮊ᮪ ᮖᮁᮓᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮲|) ᮔᮝᮄᮒᮥ ᮄᮞ᮪ᮒᮤᮘᮠᮒ ᮃᮞ᮪ᮞᮜᮒᮤ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮍᮝᮨᮔᮀᮊᮩᮔ᮪",
+          "latin": "leutik fardu karana allah (2) nawaitu istibahata assalati fardan lillahi: niat kula ngawenangkeun",
+          "glos": "kecil fardu (wajib) karena Allah ( 2 ) aku berniat dibolehkannya salat sebagai fardu karena Allah : niat saya (hormat) membolehkan"
+        },
+        {
+          "ocr": "ᮞᮜᮒ᮪ ᮖᮁᮓᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮳|) ᮔᮝᮄᮒᮥ ᮃᮜ᮪ᮝᮥᮓᮥᮃ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮝᮥᮓᮥ ᮖᮁᮓᮥ",
+          "koreksi": "ᮞᮜᮒ᮪ ᮖᮁᮓᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮳|) ᮔᮝᮄᮒᮥ ᮃᮜ᮪ᮝᮥᮓᮥᮃ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮝᮥᮓᮥ ᮖᮁᮓᮥ",
+          "latin": "salat fardu karana allah (3) nawaitu alwudua fardan lillahi taala: niat kula wudu fardu",
+          "glos": "salat fardu (wajib) karena Allah ( 3 ) aku berniat wudu sebagai fardu karena Allah Yang Mahatinggi : niat saya (hormat) wudu fardu (wajib)"
+        },
+        {
+          "ocr": "ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮴|) ᮔᮝᮄᮒᮥ ᮃᮒ᮪ᮒᮠᮛᮒ ᮃᮔ᮪ ᮃᮜ᮪ᮠᮓᮞᮤ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮞᮥᮞᮥᮎᮤ",
+          "koreksi": "ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮴|) ᮔᮝᮄᮒᮥ ᮃᮒ᮪ᮒᮠᮛᮒ ᮃᮔ᮪ ᮃᮜ᮪ᮠᮓᮞᮤ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮞᮥᮞᮥᮎᮤ",
+          "latin": "karana allah (4) nawaitu attaharata an alhadasi fardan lillahi taala: niat kula susuci",
+          "glos": "karena Allah ( 4 ) aku berniat bersuci dari hadas sebagai fardu karena Allah Yang Mahatinggi : niat saya (hormat) bersuci"
+        },
+        {
+          "ocr": "ᮒᮤᮔ ᮠᮓᮞ᮪ ᮖᮁᮓᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ",
+          "koreksi": "ᮒᮤᮔ ᮠᮓᮞ᮪ ᮖᮁᮓᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ",
+          "latin": "tina hadas fardu karana allah",
+          "glos": "dari hadas fardu (wajib) karena Allah"
+        }
+      ]
+    },
+    "sangat berat": {
+      "cer_aksara_ocr": 0.0613,
+      "cer_aksara_koreksi": 0.0323,
+      "cer_latin": 0.0301,
+      "log_koreksi": [
+        "fiqih → fiqih",
+        "litik → leutik",
+        "gidé → gedé",
+        "litik → leutik",
+        "ngawajibkin → ngawajibkeun",
+        "perku → perkara",
+        "fedu → fardu",
+        "bingeut → beungeut",
+        "nawuitu → nawaitu",
+        "fidan → fardhan",
+        "litik → leutik",
+        "assalateu → ash-shalati",
+        "fidan → fardhan",
+        "fidu → fardu",
+        "fangdan → fardhan",
+        "fidu → fardu",
+        "fangrdu → fardu",
+        "karanu → karana",
+        "alla → Allah"
+      ],
+      "baris": [
+        {
+          "ocr": "ᮖᮤᮋᮥᮤᮂ |᮵|",
+          "koreksi": "ᮖᮤᮋᮤᮂ |᮵|",
+          "latin": "fiqih 5",
+          "glos": "fikih 5"
+        },
+        {
+          "ocr": "ᮄᮉ ᮕᮞᮜ᮪ ᮔᮦᮒᮦᮜᮊᮩᮔ᮪ ᮠᮓᮞ᮪",
+          "koreksi": "ᮄᮉ ᮕᮞᮜ᮪ ᮔᮦᮒᮦᮜᮊᮩᮔ᮪ ᮠᮓᮞ᮪",
+          "latin": "ieu pasal nétélakeun hadas",
+          "glos": "ini pasal menerangkan hadas"
+        },
+        {
+          "ocr": "ᮃᮛᮤ ᮠᮓᮞ᮪ ᮆᮒ ᮊᮘᮌᮤ ᮓᮥᮃ ᮘᮌᮤᮃᮔ᮪ (|᮱|) ᮠᮓᮞ᮪ ᮜᮤᮒᮤᮊ᮪ (|᮲|) ᮠᮓᮞ᮪ ᮌᮤᮓᮦ",
+          "koreksi": "ᮃᮛᮤ ᮠᮓᮞ᮪ ᮆᮒ ᮊᮘᮌᮤ ᮓᮥᮃ ᮘᮌᮤᮃᮔ᮪ (|᮱|) ᮠᮓᮞ᮪ ᮜᮩᮒᮤᮊ᮪ (|᮲|) ᮠᮓᮞ᮪ ᮌᮨᮓᮦ",
+          "latin": "ari hadas éta kabagi dua bagian (1) hadas leutik (2) hadas gedé",
+          "glos": "adapun hadas itu terbagi dua bagian ( 1 ) hadas kecil ( 2 ) hadas besar"
+        },
+        {
+          "ocr": "ᮃᮛᮤ ᮠᮓᮞ᮪ ᮜᮤᮒᮤᮊ᮪ ᮑᮆᮒ ᮕᮨᮁᮊᮛ ᮃᮔᮥ ᮍᮝᮏᮤᮘ᮪ᮊᮤᮔ᮪ ᮊᮔ ᮝᮥᮓᮥ; ᮃᮛᮤ ᮠᮓᮞ᮪ ᮌᮨᮓᮦ ᮑᮆᮒ",
+          "koreksi": "ᮃᮛᮤ ᮠᮓᮞ᮪ ᮜᮩᮒᮤᮊ᮪ ᮑᮆᮒ ᮕᮨᮁᮊᮛ ᮃᮔᮥ ᮍᮝᮏᮤᮘ᮪ᮊᮩᮔ᮪ ᮊᮔ ᮝᮥᮓᮥ; ᮃᮛᮤ ᮠᮓᮞ᮪ ᮌᮨᮓᮦ ᮑᮆᮒ",
+          "latin": "ari hadas leutik nyaéta perkara anu ngawajibkeun kana wudu; ari hadas gedé nyaéta",
+          "glos": "adapun hadas kecil yaitu perkara yang mewajibkan kepada wudu ; adapun hadas besar yaitu"
+        },
+        {
+          "ocr": "ᮕᮨᮁᮊᮥ ᮃᮔᮥ ᮍᮝᮏᮤᮓ᮪ᮊᮤᮔ᮪ ᮊᮔ ᮃᮓᮥᮞ᮪; (ᮄᮉ ᮕᮞᮜ᮪ ᮔᮦᮒᮦᮜᮊᮩᮔ᮪ ᮝᮥᮓᮥ)",
+          "koreksi": "ᮕᮨᮁᮊᮛ ᮃᮔᮥ ᮍᮝᮏᮤᮓ᮪ᮊᮤᮔ᮪ ᮊᮔ ᮃᮓᮥᮞ᮪; (ᮄᮉ ᮕᮞᮜ᮪ ᮔᮦᮒᮦᮜᮊᮩᮔ᮪ ᮝᮥᮓᮥ)",
+          "latin": "perkara anu ngawajidkin kana adus; (ieu pasal nétélakeun wudu)",
+          "glos": "perkara yang [?] kepada mandi ; ( ini pasal menerangkan wudu )"
+        },
+        {
+          "ocr": "ᮃᮛᮤ ᮖᮨᮓᮥ ᮝᮥᮓᮥ ᮑᮆᮒ ᮃᮚ ᮌᮤᮔᮤᮕ᮪ ᮕᮨᮁᮊᮛ (|᮱|) ᮔᮤᮃᮒ᮪ ᮔᮜᮤᮊ ᮍᮥᮙ᮪ᮘᮂ ᮘᮤᮍᮩᮒ᮪",
+          "koreksi": "ᮃᮛᮤ ᮖᮁᮓᮥ ᮝᮥᮓᮥ ᮑᮆᮒ ᮃᮚ ᮌᮤᮔᮤᮕ᮪ ᮕᮨᮁᮊᮛ (|᮱|) ᮔᮤᮃᮒ᮪ ᮔᮜᮤᮊ ᮍᮥᮙ᮪ᮘᮂ ᮘᮩᮍᮩᮒ᮪",
+          "latin": "ari fardu wudu nyaéta aya ginip perkara (1) niat nalika ngumbah beungeut",
+          "glos": "adapun fardu (wajib) wudu yaitu ada [?] perkara ( 1 ) niat ketika membasuh muka"
+        },
+        {
+          "ocr": "|᮱|) ᮔᮝᮥᮄᮒᮥ ᮛᮖ ᮃᮜ᮪ᮠᮓᮞᮤ ᮃᮜᮞ᮪ᮌᮛᮤ ᮖᮤᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮍᮨᮜᮤᮔᮤᮒ᮪ᮊᮤᮩᮔ᮪ ᮠᮓᮞ᮪",
+          "koreksi": "|᮱|) ᮔᮝᮄᮒᮥ ᮛᮖ ᮃᮜ᮪ᮠᮓᮞᮤ ᮃᮜᮞ᮪ᮌᮛᮤ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮍᮨᮜᮤᮔᮤᮒ᮪ᮊᮤᮩᮔ᮪ ᮠᮓᮞ᮪",
+          "latin": "1) nawaitu rafa alhadasi alasgari fardan lillahi taala: niat kula ngelinitkeun hadas",
+          "glos": "1 ) aku berniat mengangkat (menghilangkan) hadas kecil sebagai fardu karena Allah Yang Mahatinggi : niat saya (hormat) [?] hadas"
+        },
+        {
+          "ocr": "ᮜᮤᮒᮤᮊ᮪ ᮖᮀᮝᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮲|) ᮔᮝᮄᮒᮥ ᮄᮞ᮪ᮒᮤᮘᮠᮒ ᮃᮞ᮪ᮞᮜᮒᮩ ᮖᮤᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮍᮝᮤᮔᮀᮊᮤᮔ᮪",
+          "koreksi": "ᮜᮩᮒᮤᮊ᮪ ᮖᮀᮝᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮲|) ᮔᮝᮄᮒᮥ ᮄᮞ᮪ᮒᮤᮘᮠᮒ ᮃᮞ᮪ᮞᮜᮒᮤ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮍᮝᮤᮔᮀᮊᮤᮔ᮪",
+          "latin": "leutik fangwu karana allah (2) nawaitu istibahata assalati fardan lillahi: niat kula ngawinangkin",
+          "glos": "kecil [?] karena Allah ( 2 ) aku berniat dibolehkannya salat sebagai fardu karena Allah : niat saya (hormat) [?]"
+        },
+        {
+          "ocr": "ᮞᮜᮒ᮪ ᮖᮤᮓᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮳|) ᮔᮝᮄᮒᮥ ᮃᮜ᮪ᮝᮥᮓᮥᮃ ᮖᮀᮓᮔ᮪ ᮜᮤᮎ᮪ᮜᮠᮨ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮝᮥᮓᮥ ᮖᮤᮓᮥ",
+          "koreksi": "ᮞᮜᮒ᮪ ᮖᮁᮓᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮳|) ᮔᮝᮄᮒᮥ ᮃᮜ᮪ᮝᮥᮓᮥᮃ ᮖᮁᮓᮔ᮪ ᮜᮤᮎ᮪ᮜᮠᮨ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮝᮥᮓᮥ ᮖᮁᮓᮥ",
+          "latin": "salat fardu karana allah (3) nawaitu alwudua fardan liclahe taala: niat kula wudu fardu",
+          "glos": "salat fardu (wajib) karena Allah ( 3 ) aku berniat wudu sebagai fardu [?] Yang Mahatinggi : niat saya (hormat) wudu fardu (wajib)"
+        },
+        {
+          "ocr": "ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮴) ᮔᮝᮄᮒᮥ ᮃᮒ᮪ᮒᮠᮛᮒ ᮃᮔ᮪ ᮃᮜ᮪ᮠᮓᮞᮤ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮞᮥᮞᮥᮎᮤ",
+          "koreksi": "ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (᮴) ᮔᮝᮄᮒᮥ ᮃᮒ᮪ᮒᮠᮛᮒ ᮃᮔ᮪ ᮃᮜ᮪ᮠᮓᮞᮤ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮞᮥᮞᮥᮎᮤ",
+          "latin": "karana allah (4) nawaitu attaharata an alhadasi fardan lillahi taala: niat kula susuci",
+          "glos": "karena Allah ( 4 ) aku berniat bersuci dari hadas sebagai fardu karena Allah Yang Mahatinggi : niat saya (hormat) bersuci"
+        },
+        {
+          "ocr": "ᮒᮤᮔ ᮠᮓᮞ᮪ ᮖᮀᮁᮓᮥ ᮊᮛᮔᮥ ᮃᮜ᮪ᮜ",
+          "koreksi": "ᮒᮤᮔ ᮠᮓᮞ᮪ ᮖᮁᮓᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ",
+          "latin": "tina hadas fardu karana allah",
+          "glos": "dari hadas fardu (wajib) karena Allah"
+        }
+      ]
+    }
+  }
+}

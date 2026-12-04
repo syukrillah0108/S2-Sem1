@@ -162,7 +162,16 @@ Bobot tiap aspek disesuaikan dengan tujuan: untuk **arsip**, *keutuhan informasi
 
 ---
 
-## 11. Latihan studi kasus (bukan tugas wajib, ditunjukkan minggu depan)
+## 11. Tugas: Classroom Case Study (slide "Class Practice")
+
+> Isi slide: *Digitize one page of a cultural or administrative document.*
+> (1) Pilih 1 gambar dokumen berkualitas sedang dengan teks yang terbaca.
+> (2) Capture/scan, lalu lakukan pre-processing dasar.
+> (3) Jalankan OCR, koreksi teks, lakukan post-processing.
+> (4) Evaluasi restorasi citra & hasil OCR dengan rubrik.
+> (5) **Kumpulkan laporan singkat**: masalah, koreksi, dan hasil akhir.
+
+Penjelasan lisan dosen di rekaman:
 
 1. Pilih **1 halaman** dokumen budaya/administrasi yang teksnya jelas tetapi punya **sedikit tantangan** (agak miring, kusut *(?)*, atau berisi tabel).
 2. Foto/scan, lalu **pre-processing dasar**.

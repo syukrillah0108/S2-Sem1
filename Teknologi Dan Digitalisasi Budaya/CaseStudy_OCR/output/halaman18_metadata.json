@@ -1,0 +1,170 @@
+{
+ "sumber": "Wayan Geriya (1980), Sistem Kesatuan Hidup Setempat Daerah Bali, Direktorat Jenderal Kebudayaan, Denpasar. Halaman PDF 18 (halaman buku 8). Public domain, via Wikimedia Commons / id.wikisource.",
+ "lisensi": "Public domain",
+ "file_master": "halaman18_asli.jpg",
+ "sha256_master": "ec6569df43029cfc3f8dc763cc81833f6f15276c97d38b9d78eb9de091b0a0f8",
+ "diproses": "2026-12-03T13:10:33",
+ "alat": {
+  "tesseract": "5.5.0",
+  "opencv": "4.13.0",
+  "bahasa": "ind+eng",
+  "varian_preprocessing": "A. Master (tanpa pre-processing)"
+ },
+ "restorasi": {
+  "skew_deg": 0.0,
+  "bintik_dihapus": 16,
+  "crop": [
+   212,
+   212,
+   1747,
+   2798
+  ]
+ },
+ "evaluasi": [
+  {
+   "tahap": "0. OCR mentah (halaman penuh)",
+   "CER (%)": 12.8,
+   "WER (%)": 27.57,
+   "istilah kunci (/8)": 8,
+   "sel tabel+header (/41)": 0,
+   "catatan \"Tanda ±\" (/2)": 1
+  },
+  {
+   "tahap": "1. Zonasi + OCR tabel per sel",
+   "CER (%)": 1.24,
+   "WER (%)": 9.05,
+   "istilah kunci (/8)": 8,
+   "sel tabel+header (/41)": 40,
+   "catatan \"Tanda ±\" (/2)": 1
+  },
+  {
+   "tahap": "2. Cleaning",
+   "CER (%)": 1.24,
+   "WER (%)": 9.05,
+   "istilah kunci (/8)": 8,
+   "sel tabel+header (/41)": 40,
+   "catatan \"Tanda ±\" (/2)": 1
+  },
+  {
+   "tahap": "3. Koreksi (aturan + manual + verifikasi simbol)",
+   "CER (%)": 1.12,
+   "WER (%)": 8.23,
+   "istilah kunci (/8)": 8,
+   "sel tabel+header (/41)": 41,
+   "catatan \"Tanda ±\" (/2)": 2
+  },
+  {
+   "tahap": "4. Normalisasi (pemenggalan kata)",
+   "CER (%)": 0.0,
+   "WER (%)": 0.0,
+   "istilah kunci (/8)": 8,
+   "sel tabel+header (/41)": 41,
+   "catatan \"Tanda ±\" (/2)": 2
+  }
+ ],
+ "rubrik": [
+  {
+   "Aspek": "Kejelasan citra",
+   "Skor OCR mentah": 3,
+   "Skor hasil akhir": 3,
+   "Bobot (arsip)": 0.15
+  },
+  {
+   "Aspek": "Akurasi OCR",
+   "Skor OCR mentah": 1,
+   "Skor hasil akhir": 4,
+   "Bobot (arsip)": 0.25
+  },
+  {
+   "Aspek": "Struktur dokumen",
+   "Skor OCR mentah": 2,
+   "Skor hasil akhir": 4,
+   "Bobot (arsip)": 0.15
+  },
+  {
+   "Aspek": "Keterbacaan",
+   "Skor OCR mentah": 1,
+   "Skor hasil akhir": 4,
+   "Bobot (arsip)": 0.1
+  },
+  {
+   "Aspek": "Keutuhan informasi",
+   "Skor OCR mentah": 1,
+   "Skor hasil akhir": 4,
+   "Bobot (arsip)": 0.35
+  }
+ ],
+ "skor_tertimbang": {
+  "ocr_mentah": 1.45,
+  "hasil_akhir": 3.85,
+  "keputusan": "DITERIMA"
+ },
+ "koreksi": [
+  {
+   "jenis": "semi-otomatis",
+   "sebelum": "No",
+   "sesudah": "No.",
+   "alasan": "kosakata header tabel (kemiripan 0.80)"
+  },
+  {
+   "jenis": "manual",
+   "sebelum": "Tenda",
+   "sesudah": "Tanda",
+   "alasan": "Tinta huruf a-n pudar; diverifikasi pada citra & kalimat paralel \"Tanda - artinya\""
+  },
+  {
+   "jenis": "semi-otomatis",
+   "sebelum": "( ",
+   "sesudah": "(",
+   "alasan": "Spasi berlebih setelah kurung buka"
+  },
+  {
+   "jenis": "semi-otomatis",
+   "sebelum": " )",
+   "sesudah": ")",
+   "alasan": "Spasi berlebih sebelum kurung tutup"
+  }
+ ],
+ "normalisasi": [
+  {
+   "sebelum": "teruta- ⏎ ma",
+   "sesudah": "terutama",
+   "aturan": "gabung pemenggalan"
+  },
+  {
+   "sebelum": "diper - ⏎ gunakan",
+   "sesudah": "dipergunakan",
+   "aturan": "gabung pemenggalan"
+  },
+  {
+   "sebelum": "komuni- ⏎ tas",
+   "sesudah": "komunitas",
+   "aturan": "gabung pemenggalan"
+  },
+  {
+   "sebelum": "lapang- ⏎ an",
+   "sesudah": "lapangan",
+   "aturan": "gabung pemenggalan"
+  },
+  {
+   "sebelum": "masing - ⏎ masing",
+   "sesudah": "masing-masing",
+   "aturan": "kata ulang"
+  },
+  {
+   "sebelum": "di - ⏎ dasarkan",
+   "sesudah": "didasarkan",
+   "aturan": "gabung pemenggalan"
+  },
+  {
+   "sebelum": "kabu - ⏎ paten",
+   "sesudah": "kabupaten",
+   "aturan": "gabung pemenggalan"
+  },
+  {
+   "sebelum": "kebuda- ⏎ yaan",
+   "sesudah": "kebudayaan",
+   "aturan": "gabung pemenggalan"
+  }
+ ]
+}

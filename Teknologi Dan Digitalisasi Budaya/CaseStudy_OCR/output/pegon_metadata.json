@@ -1,0 +1,53 @@
+{
+  "dokumen": "Foto HP halaman catatan pelajaran fikih (hlm. 5), tulisan tangan aksara Arab Pegon, bahasa Sunda. File IMG_20261129_081155.jpg (diambil 29 Nov 2026).",
+  "file_master": "IMG_20261129_081155.jpg",
+  "sha256": "b642d1fa7a194f249271952b5e8f81642ab8c3161aa903d5ae8794128a9c5256",
+  "diproses": "2026-12-03T13:09:37",
+  "alat": "Tesseract 5.5.0 (ara), OpenCV 4.13.0",
+  "alur": "Per baris — D. Normalisasi + Otsu + koreksi kamus/rasm",
+  "evaluasi_6_baris": {
+    "0. OCR mentah (satu blok, psm 3)": {
+      "CER": 0.5551,
+      "WER": 0.9815,
+      "CER rasm": 0.4831
+    },
+    "1. Alur terpilih (D. Normalisasi + Otsu)": {
+      "CER": 0.4153,
+      "WER": 0.9815,
+      "CER rasm": 0.3432
+    },
+    "2. + Koreksi kamus/rasm": {
+      "CER": 0.3983,
+      "WER": 0.9259,
+      "CER rasm": 0.3432
+    }
+  },
+  "rubrik": {
+    "mentah": 1.3,
+    "akhir": 1.45,
+    "keputusan": "TIDAK LAYAK ARSIP (OCR ulang dengan metode lain / transkripsi manual)"
+  },
+  "log_koreksi": [
+    {
+      "baris": 3,
+      "ocr": "ارب",
+      "koreksi": "اري"
+    },
+    {
+      "baris": 3,
+      "ocr": "ايث",
+      "koreksi": "ايت"
+    },
+    {
+      "baris": 3,
+      "ocr": "لئيك",
+      "koreksi": "لتيك"
+    },
+    {
+      "baris": 4,
+      "ocr": "لنيك",
+      "koreksi": "لتيك"
+    }
+  ],
+  "catatan": "Acuan 6 baris teratas, ditranskripsi manual dari foto. Ejaan mengikuti penulis: bunyi g ditulis ك tanpa titik, bunyi nya ditulis ۑ (titik tiga di bawah). Kata yang perlu diverifikasi pembaca Pegon Sunda: مرتيلاكن, كنف, نلك."
+}

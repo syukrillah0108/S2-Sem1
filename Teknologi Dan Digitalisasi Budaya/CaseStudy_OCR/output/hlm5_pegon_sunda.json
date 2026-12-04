@@ -1,0 +1,1047 @@
+{
+  "dokumen": "Catatan fikih tulisan tangan Pegon (Sunda), hlm. 5 — IMG_20261129_081155.jpg",
+  "kamus": "kamus_pegon_sunda.json",
+  "baris": [
+    {
+      "pita": 1,
+      "pegon": "فقيه ٥",
+      "latin": "fiqih 5",
+      "aksara_sunda": "ᮖᮤᮋᮤᮂ |᮵|",
+      "glos_indonesia": "fikih 5",
+      "terjemahan_bebas": "Fikih (hlm. 5)",
+      "token": [
+        {
+          "pegon": "فقيه",
+          "latin": "fiqih",
+          "aksara": "ᮖᮤᮋᮤᮂ",
+          "indonesia": "fikih",
+          "status": "tepat"
+        },
+        {
+          "pegon": "٥",
+          "latin": "5",
+          "aksara": "|᮵|",
+          "indonesia": "5",
+          "status": "angka"
+        }
+      ]
+    },
+    {
+      "pita": 2,
+      "pegon": "( اي فصل مرتيلاكن حدث )",
+      "latin": "(ieu pasal nétélakeun hadas)",
+      "aksara_sunda": "(ᮄᮉ ᮕᮞᮜ᮪ ᮔᮦᮒᮦᮜᮊᮩᮔ᮪ ᮠᮓᮞ᮪)",
+      "glos_indonesia": "(ini pasal menerangkan hadas)",
+      "terjemahan_bebas": "(Pasal ini menerangkan hadas)",
+      "token": [
+        {
+          "pegon": "(",
+          "latin": "(",
+          "aksara": "(",
+          "indonesia": "(",
+          "status": "tanda"
+        },
+        {
+          "pegon": "اي",
+          "latin": "ieu",
+          "aksara": "ᮄᮉ",
+          "indonesia": "ini",
+          "status": "tepat"
+        },
+        {
+          "pegon": "فصل",
+          "latin": "pasal",
+          "aksara": "ᮕᮞᮜ᮪",
+          "indonesia": "pasal",
+          "status": "tepat"
+        },
+        {
+          "pegon": "مرتيلاكن",
+          "latin": "nétélakeun",
+          "aksara": "ᮔᮦᮒᮦᮜᮊᮩᮔ᮪",
+          "indonesia": "menerangkan",
+          "status": "tepat"
+        },
+        {
+          "pegon": "حدث",
+          "latin": "hadas",
+          "aksara": "ᮠᮓᮞ᮪",
+          "indonesia": "hadas",
+          "status": "tepat"
+        },
+        {
+          "pegon": ")",
+          "latin": ")",
+          "aksara": ")",
+          "indonesia": ")",
+          "status": "tanda"
+        }
+      ]
+    },
+    {
+      "pita": 3,
+      "pegon": "اري حدث ايت كابكي دوا بكيان (١) حدث لتيك (٢) حدث كدي",
+      "latin": "ari hadas éta kabagi dua bagian (1) hadas leutik (2) hadas gedé",
+      "aksara_sunda": "ᮃᮛᮤ ᮠᮓᮞ᮪ ᮆᮒ ᮊᮘᮌᮤ ᮓᮥᮃ ᮘᮌᮤᮃᮔ᮪ (|᮱|) ᮠᮓᮞ᮪ ᮜᮩᮒᮤᮊ᮪ (|᮲|) ᮠᮓᮞ᮪ ᮌᮨᮓᮦ",
+      "glos_indonesia": "adapun hadas itu terbagi dua bagian (1) hadas kecil (2) hadas besar",
+      "terjemahan_bebas": "Adapun hadas itu terbagi dua bagian: (1) hadas kecil, (2) hadas besar.",
+      "token": [
+        {
+          "pegon": "اري",
+          "latin": "ari",
+          "aksara": "ᮃᮛᮤ",
+          "indonesia": "adapun",
+          "status": "tepat"
+        },
+        {
+          "pegon": "حدث",
+          "latin": "hadas",
+          "aksara": "ᮠᮓᮞ᮪",
+          "indonesia": "hadas",
+          "status": "tepat"
+        },
+        {
+          "pegon": "ايت",
+          "latin": "éta",
+          "aksara": "ᮆᮒ",
+          "indonesia": "itu",
+          "status": "tepat"
+        },
+        {
+          "pegon": "كابكي",
+          "latin": "kabagi",
+          "aksara": "ᮊᮘᮌᮤ",
+          "indonesia": "terbagi",
+          "status": "tepat"
+        },
+        {
+          "pegon": "دوا",
+          "latin": "dua",
+          "aksara": "ᮓᮥᮃ",
+          "indonesia": "dua",
+          "status": "tepat"
+        },
+        {
+          "pegon": "بكيان",
+          "latin": "bagian",
+          "aksara": "ᮘᮌᮤᮃᮔ᮪",
+          "indonesia": "bagian",
+          "status": "tepat"
+        },
+        {
+          "pegon": "(",
+          "latin": "(",
+          "aksara": "(",
+          "indonesia": "(",
+          "status": "tanda"
+        },
+        {
+          "pegon": "١",
+          "latin": "1",
+          "aksara": "|᮱|",
+          "indonesia": "1",
+          "status": "angka"
+        },
+        {
+          "pegon": ")",
+          "latin": ")",
+          "aksara": ")",
+          "indonesia": ")",
+          "status": "tanda"
+        },
+        {
+          "pegon": "حدث",
+          "latin": "hadas",
+          "aksara": "ᮠᮓᮞ᮪",
+          "indonesia": "hadas",
+          "status": "tepat"
+        },
+        {
+          "pegon": "لتيك",
+          "latin": "leutik",
+          "aksara": "ᮜᮩᮒᮤᮊ᮪",
+          "indonesia": "kecil",
+          "status": "tepat"
+        },
+        {
+          "pegon": "(",
+          "latin": "(",
+          "aksara": "(",
+          "indonesia": "(",
+          "status": "tanda"
+        },
+        {
+          "pegon": "٢",
+          "latin": "2",
+          "aksara": "|᮲|",
+          "indonesia": "2",
+          "status": "angka"
+        },
+        {
+          "pegon": ")",
+          "latin": ")",
+          "aksara": ")",
+          "indonesia": ")",
+          "status": "tanda"
+        },
+        {
+          "pegon": "حدث",
+          "latin": "hadas",
+          "aksara": "ᮠᮓᮞ᮪",
+          "indonesia": "hadas",
+          "status": "tepat"
+        },
+        {
+          "pegon": "كدي",
+          "latin": "gedé",
+          "aksara": "ᮌᮨᮓᮦ",
+          "indonesia": "besar",
+          "status": "tepat"
+        }
+      ]
+    },
+    {
+      "pita": 4,
+      "pegon": "اري حدث لتيك ۑايت فركرا انو ڠوجبكن كان وضو : اري حدث كدي ۑايت",
+      "latin": "ari hadas leutik nyaéta perkara anu ngawajibkeun kana wudu: ari hadas gedé nyaéta",
+      "aksara_sunda": "ᮃᮛᮤ ᮠᮓᮞ᮪ ᮜᮩᮒᮤᮊ᮪ ᮑᮆᮒ ᮕᮨᮁᮊᮛ ᮃᮔᮥ ᮍᮝᮏᮤᮘ᮪ᮊᮩᮔ᮪ ᮊᮔ ᮝᮥᮓᮥ: ᮃᮛᮤ ᮠᮓᮞ᮪ ᮌᮨᮓᮦ ᮑᮆᮒ",
+      "glos_indonesia": "adapun hadas kecil yaitu perkara yang mewajibkan kepada wudu: adapun hadas besar yaitu",
+      "terjemahan_bebas": "Hadas kecil yaitu perkara yang mewajibkan wudu; adapun hadas besar yaitu",
+      "token": [
+        {
+          "pegon": "اري",
+          "latin": "ari",
+          "aksara": "ᮃᮛᮤ",
+          "indonesia": "adapun",
+          "status": "tepat"
+        },
+        {
+          "pegon": "حدث",
+          "latin": "hadas",
+          "aksara": "ᮠᮓᮞ᮪",
+          "indonesia": "hadas",
+          "status": "tepat"
+        },
+        {
+          "pegon": "لتيك",
+          "latin": "leutik",
+          "aksara": "ᮜᮩᮒᮤᮊ᮪",
+          "indonesia": "kecil",
+          "status": "tepat"
+        },
+        {
+          "pegon": "ۑايت",
+          "latin": "nyaéta",
+          "aksara": "ᮑᮆᮒ",
+          "indonesia": "yaitu",
+          "status": "tepat"
+        },
+        {
+          "pegon": "فركرا",
+          "latin": "perkara",
+          "aksara": "ᮕᮨᮁᮊᮛ",
+          "indonesia": "perkara",
+          "status": "tepat"
+        },
+        {
+          "pegon": "انو",
+          "latin": "anu",
+          "aksara": "ᮃᮔᮥ",
+          "indonesia": "yang",
+          "status": "tepat"
+        },
+        {
+          "pegon": "ڠوجبكن",
+          "latin": "ngawajibkeun",
+          "aksara": "ᮍᮝᮏᮤᮘ᮪ᮊᮩᮔ᮪",
+          "indonesia": "mewajibkan",
+          "status": "tepat"
+        },
+        {
+          "pegon": "كان",
+          "latin": "kana",
+          "aksara": "ᮊᮔ",
+          "indonesia": "kepada",
+          "status": "tepat"
+        },
+        {
+          "pegon": "وضو",
+          "latin": "wudu",
+          "aksara": "ᮝᮥᮓᮥ",
+          "indonesia": "wudu",
+          "status": "tepat"
+        },
+        {
+          "pegon": ":",
+          "latin": ":",
+          "aksara": ":",
+          "indonesia": ":",
+          "status": "tanda"
+        },
+        {
+          "pegon": "اري",
+          "latin": "ari",
+          "aksara": "ᮃᮛᮤ",
+          "indonesia": "adapun",
+          "status": "tepat"
+        },
+        {
+          "pegon": "حدث",
+          "latin": "hadas",
+          "aksara": "ᮠᮓᮞ᮪",
+          "indonesia": "hadas",
+          "status": "tepat"
+        },
+        {
+          "pegon": "كدي",
+          "latin": "gedé",
+          "aksara": "ᮌᮨᮓᮦ",
+          "indonesia": "besar",
+          "status": "tepat"
+        },
+        {
+          "pegon": "ۑايت",
+          "latin": "nyaéta",
+          "aksara": "ᮑᮆᮒ",
+          "indonesia": "yaitu",
+          "status": "tepat"
+        }
+      ]
+    },
+    {
+      "pita": 5,
+      "pegon": "فركرا انو ڠوجبكن كان ادوس ; ( اي فصل مرتيلاكن وضو )",
+      "latin": "perkara anu ngawajibkeun kana adus; (ieu pasal nétélakeun wudu)",
+      "aksara_sunda": "ᮕᮨᮁᮊᮛ ᮃᮔᮥ ᮍᮝᮏᮤᮘ᮪ᮊᮩᮔ᮪ ᮊᮔ ᮃᮓᮥᮞ᮪; (ᮄᮉ ᮕᮞᮜ᮪ ᮔᮦᮒᮦᮜᮊᮩᮔ᮪ ᮝᮥᮓᮥ)",
+      "glos_indonesia": "perkara yang mewajibkan kepada mandi; (ini pasal menerangkan wudu)",
+      "terjemahan_bebas": "perkara yang mewajibkan mandi. (Pasal ini menerangkan wudu)",
+      "token": [
+        {
+          "pegon": "فركرا",
+          "latin": "perkara",
+          "aksara": "ᮕᮨᮁᮊᮛ",
+          "indonesia": "perkara",
+          "status": "tepat"
+        },
+        {
+          "pegon": "انو",
+          "latin": "anu",
+          "aksara": "ᮃᮔᮥ",
+          "indonesia": "yang",
+          "status": "tepat"
+        },
+        {
+          "pegon": "ڠوجبكن",
+          "latin": "ngawajibkeun",
+          "aksara": "ᮍᮝᮏᮤᮘ᮪ᮊᮩᮔ᮪",
+          "indonesia": "mewajibkan",
+          "status": "tepat"
+        },
+        {
+          "pegon": "كان",
+          "latin": "kana",
+          "aksara": "ᮊᮔ",
+          "indonesia": "kepada",
+          "status": "tepat"
+        },
+        {
+          "pegon": "ادوس",
+          "latin": "adus",
+          "aksara": "ᮃᮓᮥᮞ᮪",
+          "indonesia": "mandi",
+          "status": "tepat"
+        },
+        {
+          "pegon": ";",
+          "latin": ";",
+          "aksara": ";",
+          "indonesia": ";",
+          "status": "tanda"
+        },
+        {
+          "pegon": "(",
+          "latin": "(",
+          "aksara": "(",
+          "indonesia": "(",
+          "status": "tanda"
+        },
+        {
+          "pegon": "اي",
+          "latin": "ieu",
+          "aksara": "ᮄᮉ",
+          "indonesia": "ini",
+          "status": "tepat"
+        },
+        {
+          "pegon": "فصل",
+          "latin": "pasal",
+          "aksara": "ᮕᮞᮜ᮪",
+          "indonesia": "pasal",
+          "status": "tepat"
+        },
+        {
+          "pegon": "مرتيلاكن",
+          "latin": "nétélakeun",
+          "aksara": "ᮔᮦᮒᮦᮜᮊᮩᮔ᮪",
+          "indonesia": "menerangkan",
+          "status": "tepat"
+        },
+        {
+          "pegon": "وضو",
+          "latin": "wudu",
+          "aksara": "ᮝᮥᮓᮥ",
+          "indonesia": "wudu",
+          "status": "tepat"
+        },
+        {
+          "pegon": ")",
+          "latin": ")",
+          "aksara": ")",
+          "indonesia": ")",
+          "status": "tanda"
+        }
+      ]
+    },
+    {
+      "pita": 6,
+      "pegon": "اري فرض وضو ۑايت ايا كنف فركرا (١) نية نلك ڠومبه بڠة",
+      "latin": "ari fardu wudu nyaéta aya genep perkara (1) niat nalika ngumbah beungeut",
+      "aksara_sunda": "ᮃᮛᮤ ᮖᮁᮓᮥ ᮝᮥᮓᮥ ᮑᮆᮒ ᮃᮚ ᮌᮨᮔᮨᮕ᮪ ᮕᮨᮁᮊᮛ (|᮱|) ᮔᮤᮃᮒ᮪ ᮔᮜᮤᮊ ᮍᮥᮙ᮪ᮘᮂ ᮘᮩᮍᮩᮒ᮪",
+      "glos_indonesia": "adapun fardu (wajib) wudu yaitu ada enam perkara (1) niat ketika membasuh muka",
+      "terjemahan_bebas": "Adapun fardu wudu ada enam perkara: (1) niat ketika membasuh muka",
+      "token": [
+        {
+          "pegon": "اري",
+          "latin": "ari",
+          "aksara": "ᮃᮛᮤ",
+          "indonesia": "adapun",
+          "status": "tepat"
+        },
+        {
+          "pegon": "فرض",
+          "latin": "fardu",
+          "aksara": "ᮖᮁᮓᮥ",
+          "indonesia": "fardu (wajib)",
+          "status": "tepat"
+        },
+        {
+          "pegon": "وضو",
+          "latin": "wudu",
+          "aksara": "ᮝᮥᮓᮥ",
+          "indonesia": "wudu",
+          "status": "tepat"
+        },
+        {
+          "pegon": "ۑايت",
+          "latin": "nyaéta",
+          "aksara": "ᮑᮆᮒ",
+          "indonesia": "yaitu",
+          "status": "tepat"
+        },
+        {
+          "pegon": "ايا",
+          "latin": "aya",
+          "aksara": "ᮃᮚ",
+          "indonesia": "ada",
+          "status": "tepat"
+        },
+        {
+          "pegon": "كنف",
+          "latin": "genep",
+          "aksara": "ᮌᮨᮔᮨᮕ᮪",
+          "indonesia": "enam",
+          "status": "tepat"
+        },
+        {
+          "pegon": "فركرا",
+          "latin": "perkara",
+          "aksara": "ᮕᮨᮁᮊᮛ",
+          "indonesia": "perkara",
+          "status": "tepat"
+        },
+        {
+          "pegon": "(",
+          "latin": "(",
+          "aksara": "(",
+          "indonesia": "(",
+          "status": "tanda"
+        },
+        {
+          "pegon": "١",
+          "latin": "1",
+          "aksara": "|᮱|",
+          "indonesia": "1",
+          "status": "angka"
+        },
+        {
+          "pegon": ")",
+          "latin": ")",
+          "aksara": ")",
+          "indonesia": ")",
+          "status": "tanda"
+        },
+        {
+          "pegon": "نية",
+          "latin": "niat",
+          "aksara": "ᮔᮤᮃᮒ᮪",
+          "indonesia": "niat",
+          "status": "tepat"
+        },
+        {
+          "pegon": "نلك",
+          "latin": "nalika",
+          "aksara": "ᮔᮜᮤᮊ",
+          "indonesia": "ketika",
+          "status": "tepat"
+        },
+        {
+          "pegon": "ڠومبه",
+          "latin": "ngumbah",
+          "aksara": "ᮍᮥᮙ᮪ᮘᮂ",
+          "indonesia": "membasuh",
+          "status": "tepat"
+        },
+        {
+          "pegon": "بڠة",
+          "latin": "beungeut",
+          "aksara": "ᮘᮩᮍᮩᮒ᮪",
+          "indonesia": "muka",
+          "status": "tepat"
+        }
+      ]
+    },
+    {
+      "pita": 8,
+      "pegon": "(١) نويت رفع الحدث الاصغر فرضا لله تعالى : نية كولا ڠلڠتكن حدث",
+      "latin": "(1) nawaitu raf'a al-hadatsi al-ashghari fardhan lillahi ta'ala: niat kula ngaleungitkeun hadas",
+      "aksara_sunda": "(|᮱|) ᮔᮝᮄᮒᮥ ᮛᮖ ᮃᮜ᮪ᮠᮓᮞᮤ ᮃᮜᮞ᮪ᮌᮛᮤ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮍᮜᮩᮍᮤᮒ᮪ᮊᮩᮔ᮪ ᮠᮓᮞ᮪",
+      "glos_indonesia": "(1) aku berniat mengangkat (menghilangkan) hadas kecil sebagai fardu karena Allah Yang Mahatinggi: niat saya (hormat) menghilangkan hadas",
+      "terjemahan_bebas": "(1) \"Aku berniat menghilangkan hadas kecil, fardu karena Allah Ta'ala\": niat saya menghilangkan hadas",
+      "token": [
+        {
+          "pegon": "(",
+          "latin": "(",
+          "aksara": "(",
+          "indonesia": "(",
+          "status": "tanda"
+        },
+        {
+          "pegon": "١",
+          "latin": "1",
+          "aksara": "|᮱|",
+          "indonesia": "1",
+          "status": "angka"
+        },
+        {
+          "pegon": ")",
+          "latin": ")",
+          "aksara": ")",
+          "indonesia": ")",
+          "status": "tanda"
+        },
+        {
+          "pegon": "نويت",
+          "latin": "nawaitu",
+          "aksara": "ᮔᮝᮄᮒᮥ",
+          "indonesia": "aku berniat",
+          "status": "tepat"
+        },
+        {
+          "pegon": "رفع",
+          "latin": "raf'a",
+          "aksara": "ᮛᮖ",
+          "indonesia": "mengangkat (menghilangkan)",
+          "status": "tepat"
+        },
+        {
+          "pegon": "الحدث",
+          "latin": "al-hadatsi",
+          "aksara": "ᮃᮜ᮪ᮠᮓᮞᮤ",
+          "indonesia": "hadas",
+          "status": "tepat"
+        },
+        {
+          "pegon": "الاصغر",
+          "latin": "al-ashghari",
+          "aksara": "ᮃᮜᮞ᮪ᮌᮛᮤ",
+          "indonesia": "kecil",
+          "status": "tepat"
+        },
+        {
+          "pegon": "فرضا",
+          "latin": "fardhan",
+          "aksara": "ᮖᮁᮓᮔ᮪",
+          "indonesia": "sebagai fardu",
+          "status": "tepat"
+        },
+        {
+          "pegon": "لله",
+          "latin": "lillahi",
+          "aksara": "ᮜᮤᮜ᮪ᮜᮠᮤ",
+          "indonesia": "karena Allah",
+          "status": "tepat"
+        },
+        {
+          "pegon": "تعالى",
+          "latin": "ta'ala",
+          "aksara": "ᮒᮃᮜ",
+          "indonesia": "Yang Mahatinggi",
+          "status": "tepat"
+        },
+        {
+          "pegon": ":",
+          "latin": ":",
+          "aksara": ":",
+          "indonesia": ":",
+          "status": "tanda"
+        },
+        {
+          "pegon": "نية",
+          "latin": "niat",
+          "aksara": "ᮔᮤᮃᮒ᮪",
+          "indonesia": "niat",
+          "status": "tepat"
+        },
+        {
+          "pegon": "كولا",
+          "latin": "kula",
+          "aksara": "ᮊᮥᮜ",
+          "indonesia": "saya (hormat)",
+          "status": "tepat"
+        },
+        {
+          "pegon": "ڠلڠتكن",
+          "latin": "ngaleungitkeun",
+          "aksara": "ᮍᮜᮩᮍᮤᮒ᮪ᮊᮩᮔ᮪",
+          "indonesia": "menghilangkan",
+          "status": "tepat"
+        },
+        {
+          "pegon": "حدث",
+          "latin": "hadas",
+          "aksara": "ᮠᮓᮞ᮪",
+          "indonesia": "hadas",
+          "status": "tepat"
+        }
+      ]
+    },
+    {
+      "pita": 9,
+      "pegon": "لتيك فرض كرن الله (٢) نويت استباحة الصلاة فرضا لله : نية كولا ڠونڠكن",
+      "latin": "leutik fardu karana Allah (2) nawaitu istibahata ash-shalati fardhan lillahi: niat kula ngawenangkeun",
+      "aksara_sunda": "ᮜᮩᮒᮤᮊ᮪ ᮖᮁᮓᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮲|) ᮔᮝᮄᮒᮥ ᮄᮞ᮪ᮒᮤᮘᮠᮒ ᮃᮞ᮪ᮞᮜᮒᮤ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮍᮝᮨᮔᮀᮊᮩᮔ᮪",
+      "glos_indonesia": "kecil fardu (wajib) karena Allah (2) aku berniat dibolehkannya salat sebagai fardu karena Allah: niat saya (hormat) membolehkan",
+      "terjemahan_bebas": "kecil, fardu karena Allah. (2) \"Aku berniat agar dibolehkan salat, fardu karena Allah\": niat saya membolehkan",
+      "token": [
+        {
+          "pegon": "لتيك",
+          "latin": "leutik",
+          "aksara": "ᮜᮩᮒᮤᮊ᮪",
+          "indonesia": "kecil",
+          "status": "tepat"
+        },
+        {
+          "pegon": "فرض",
+          "latin": "fardu",
+          "aksara": "ᮖᮁᮓᮥ",
+          "indonesia": "fardu (wajib)",
+          "status": "tepat"
+        },
+        {
+          "pegon": "كرن",
+          "latin": "karana",
+          "aksara": "ᮊᮛᮔ",
+          "indonesia": "karena",
+          "status": "tepat"
+        },
+        {
+          "pegon": "الله",
+          "latin": "Allah",
+          "aksara": "ᮃᮜ᮪ᮜᮂ",
+          "indonesia": "Allah",
+          "status": "tepat"
+        },
+        {
+          "pegon": "(",
+          "latin": "(",
+          "aksara": "(",
+          "indonesia": "(",
+          "status": "tanda"
+        },
+        {
+          "pegon": "٢",
+          "latin": "2",
+          "aksara": "|᮲|",
+          "indonesia": "2",
+          "status": "angka"
+        },
+        {
+          "pegon": ")",
+          "latin": ")",
+          "aksara": ")",
+          "indonesia": ")",
+          "status": "tanda"
+        },
+        {
+          "pegon": "نويت",
+          "latin": "nawaitu",
+          "aksara": "ᮔᮝᮄᮒᮥ",
+          "indonesia": "aku berniat",
+          "status": "tepat"
+        },
+        {
+          "pegon": "استباحة",
+          "latin": "istibahata",
+          "aksara": "ᮄᮞ᮪ᮒᮤᮘᮠᮒ",
+          "indonesia": "dibolehkannya",
+          "status": "tepat"
+        },
+        {
+          "pegon": "الصلاة",
+          "latin": "ash-shalati",
+          "aksara": "ᮃᮞ᮪ᮞᮜᮒᮤ",
+          "indonesia": "salat",
+          "status": "tepat"
+        },
+        {
+          "pegon": "فرضا",
+          "latin": "fardhan",
+          "aksara": "ᮖᮁᮓᮔ᮪",
+          "indonesia": "sebagai fardu",
+          "status": "tepat"
+        },
+        {
+          "pegon": "لله",
+          "latin": "lillahi",
+          "aksara": "ᮜᮤᮜ᮪ᮜᮠᮤ",
+          "indonesia": "karena Allah",
+          "status": "tepat"
+        },
+        {
+          "pegon": ":",
+          "latin": ":",
+          "aksara": ":",
+          "indonesia": ":",
+          "status": "tanda"
+        },
+        {
+          "pegon": "نية",
+          "latin": "niat",
+          "aksara": "ᮔᮤᮃᮒ᮪",
+          "indonesia": "niat",
+          "status": "tepat"
+        },
+        {
+          "pegon": "كولا",
+          "latin": "kula",
+          "aksara": "ᮊᮥᮜ",
+          "indonesia": "saya (hormat)",
+          "status": "tepat"
+        },
+        {
+          "pegon": "ڠونڠكن",
+          "latin": "ngawenangkeun",
+          "aksara": "ᮍᮝᮨᮔᮀᮊᮩᮔ᮪",
+          "indonesia": "membolehkan",
+          "status": "tepat"
+        }
+      ]
+    },
+    {
+      "pita": 10,
+      "pegon": "صلاة فرض كرن الله (٣) نويت الوضوء فرضا لله تعالى : نية كولا وضو فرض",
+      "latin": "salat fardu karana Allah (3) nawaitu al-wudhu'a fardhan lillahi ta'ala: niat kula wudu fardu",
+      "aksara_sunda": "ᮞᮜᮒ᮪ ᮖᮁᮓᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮳|) ᮔᮝᮄᮒᮥ ᮃᮜ᮪ᮝᮥᮓᮥᮃ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮝᮥᮓᮥ ᮖᮁᮓᮥ",
+      "glos_indonesia": "salat fardu (wajib) karena Allah (3) aku berniat wudu sebagai fardu karena Allah Yang Mahatinggi: niat saya (hormat) wudu fardu (wajib)",
+      "terjemahan_bebas": "salat, fardu karena Allah. (3) \"Aku berniat wudu, fardu karena Allah Ta'ala\": niat saya berwudu, fardu",
+      "token": [
+        {
+          "pegon": "صلاة",
+          "latin": "salat",
+          "aksara": "ᮞᮜᮒ᮪",
+          "indonesia": "salat",
+          "status": "tepat"
+        },
+        {
+          "pegon": "فرض",
+          "latin": "fardu",
+          "aksara": "ᮖᮁᮓᮥ",
+          "indonesia": "fardu (wajib)",
+          "status": "tepat"
+        },
+        {
+          "pegon": "كرن",
+          "latin": "karana",
+          "aksara": "ᮊᮛᮔ",
+          "indonesia": "karena",
+          "status": "tepat"
+        },
+        {
+          "pegon": "الله",
+          "latin": "Allah",
+          "aksara": "ᮃᮜ᮪ᮜᮂ",
+          "indonesia": "Allah",
+          "status": "tepat"
+        },
+        {
+          "pegon": "(",
+          "latin": "(",
+          "aksara": "(",
+          "indonesia": "(",
+          "status": "tanda"
+        },
+        {
+          "pegon": "٣",
+          "latin": "3",
+          "aksara": "|᮳|",
+          "indonesia": "3",
+          "status": "angka"
+        },
+        {
+          "pegon": ")",
+          "latin": ")",
+          "aksara": ")",
+          "indonesia": ")",
+          "status": "tanda"
+        },
+        {
+          "pegon": "نويت",
+          "latin": "nawaitu",
+          "aksara": "ᮔᮝᮄᮒᮥ",
+          "indonesia": "aku berniat",
+          "status": "tepat"
+        },
+        {
+          "pegon": "الوضوء",
+          "latin": "al-wudhu'a",
+          "aksara": "ᮃᮜ᮪ᮝᮥᮓᮥᮃ",
+          "indonesia": "wudu",
+          "status": "tepat"
+        },
+        {
+          "pegon": "فرضا",
+          "latin": "fardhan",
+          "aksara": "ᮖᮁᮓᮔ᮪",
+          "indonesia": "sebagai fardu",
+          "status": "tepat"
+        },
+        {
+          "pegon": "لله",
+          "latin": "lillahi",
+          "aksara": "ᮜᮤᮜ᮪ᮜᮠᮤ",
+          "indonesia": "karena Allah",
+          "status": "tepat"
+        },
+        {
+          "pegon": "تعالى",
+          "latin": "ta'ala",
+          "aksara": "ᮒᮃᮜ",
+          "indonesia": "Yang Mahatinggi",
+          "status": "tepat"
+        },
+        {
+          "pegon": ":",
+          "latin": ":",
+          "aksara": ":",
+          "indonesia": ":",
+          "status": "tanda"
+        },
+        {
+          "pegon": "نية",
+          "latin": "niat",
+          "aksara": "ᮔᮤᮃᮒ᮪",
+          "indonesia": "niat",
+          "status": "tepat"
+        },
+        {
+          "pegon": "كولا",
+          "latin": "kula",
+          "aksara": "ᮊᮥᮜ",
+          "indonesia": "saya (hormat)",
+          "status": "tepat"
+        },
+        {
+          "pegon": "وضو",
+          "latin": "wudu",
+          "aksara": "ᮝᮥᮓᮥ",
+          "indonesia": "wudu",
+          "status": "tepat"
+        },
+        {
+          "pegon": "فرض",
+          "latin": "fardu",
+          "aksara": "ᮖᮁᮓᮥ",
+          "indonesia": "fardu (wajib)",
+          "status": "tepat"
+        }
+      ]
+    },
+    {
+      "pita": 11,
+      "pegon": "كرن الله (٤) نويت الطهارة عن الحدث فرضا لله تعالى : نية كولا سو٢چي",
+      "latin": "karana Allah (4) nawaitu ath-thaharata 'an al-hadatsi fardhan lillahi ta'ala: niat kula susuci",
+      "aksara_sunda": "ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ (|᮴|) ᮔᮝᮄᮒᮥ ᮃᮒ᮪ᮒᮠᮛᮒ ᮃᮔ᮪ ᮃᮜ᮪ᮠᮓᮞᮤ ᮖᮁᮓᮔ᮪ ᮜᮤᮜ᮪ᮜᮠᮤ ᮒᮃᮜ: ᮔᮤᮃᮒ᮪ ᮊᮥᮜ ᮞᮥᮞᮥᮎᮤ",
+      "glos_indonesia": "karena Allah (4) aku berniat bersuci dari hadas sebagai fardu karena Allah Yang Mahatinggi: niat saya (hormat) bersuci",
+      "terjemahan_bebas": "karena Allah. (4) \"Aku berniat bersuci dari hadas, fardu karena Allah Ta'ala\": niat saya bersuci",
+      "token": [
+        {
+          "pegon": "كرن",
+          "latin": "karana",
+          "aksara": "ᮊᮛᮔ",
+          "indonesia": "karena",
+          "status": "tepat"
+        },
+        {
+          "pegon": "الله",
+          "latin": "Allah",
+          "aksara": "ᮃᮜ᮪ᮜᮂ",
+          "indonesia": "Allah",
+          "status": "tepat"
+        },
+        {
+          "pegon": "(",
+          "latin": "(",
+          "aksara": "(",
+          "indonesia": "(",
+          "status": "tanda"
+        },
+        {
+          "pegon": "٤",
+          "latin": "4",
+          "aksara": "|᮴|",
+          "indonesia": "4",
+          "status": "angka"
+        },
+        {
+          "pegon": ")",
+          "latin": ")",
+          "aksara": ")",
+          "indonesia": ")",
+          "status": "tanda"
+        },
+        {
+          "pegon": "نويت",
+          "latin": "nawaitu",
+          "aksara": "ᮔᮝᮄᮒᮥ",
+          "indonesia": "aku berniat",
+          "status": "tepat"
+        },
+        {
+          "pegon": "الطهارة",
+          "latin": "ath-thaharata",
+          "aksara": "ᮃᮒ᮪ᮒᮠᮛᮒ",
+          "indonesia": "bersuci",
+          "status": "tepat"
+        },
+        {
+          "pegon": "عن",
+          "latin": "'an",
+          "aksara": "ᮃᮔ᮪",
+          "indonesia": "dari",
+          "status": "tepat"
+        },
+        {
+          "pegon": "الحدث",
+          "latin": "al-hadatsi",
+          "aksara": "ᮃᮜ᮪ᮠᮓᮞᮤ",
+          "indonesia": "hadas",
+          "status": "tepat"
+        },
+        {
+          "pegon": "فرضا",
+          "latin": "fardhan",
+          "aksara": "ᮖᮁᮓᮔ᮪",
+          "indonesia": "sebagai fardu",
+          "status": "tepat"
+        },
+        {
+          "pegon": "لله",
+          "latin": "lillahi",
+          "aksara": "ᮜᮤᮜ᮪ᮜᮠᮤ",
+          "indonesia": "karena Allah",
+          "status": "tepat"
+        },
+        {
+          "pegon": "تعالى",
+          "latin": "ta'ala",
+          "aksara": "ᮒᮃᮜ",
+          "indonesia": "Yang Mahatinggi",
+          "status": "tepat"
+        },
+        {
+          "pegon": ":",
+          "latin": ":",
+          "aksara": ":",
+          "indonesia": ":",
+          "status": "tanda"
+        },
+        {
+          "pegon": "نية",
+          "latin": "niat",
+          "aksara": "ᮔᮤᮃᮒ᮪",
+          "indonesia": "niat",
+          "status": "tepat"
+        },
+        {
+          "pegon": "كولا",
+          "latin": "kula",
+          "aksara": "ᮊᮥᮜ",
+          "indonesia": "saya (hormat)",
+          "status": "tepat"
+        },
+        {
+          "pegon": "سو٢چي",
+          "latin": "susuci",
+          "aksara": "ᮞᮥᮞᮥᮎᮤ",
+          "indonesia": "bersuci",
+          "status": "tepat"
+        }
+      ]
+    },
+    {
+      "pita": 12,
+      "pegon": "تنا حدث فرض كرن الله",
+      "latin": "tina hadas fardu karana Allah",
+      "aksara_sunda": "ᮒᮤᮔ ᮠᮓᮞ᮪ ᮖᮁᮓᮥ ᮊᮛᮔ ᮃᮜ᮪ᮜᮂ",
+      "glos_indonesia": "dari hadas fardu (wajib) karena Allah",
+      "terjemahan_bebas": "dari hadas, fardu karena Allah.",
+      "token": [
+        {
+          "pegon": "تنا",
+          "latin": "tina",
+          "aksara": "ᮒᮤᮔ",
+          "indonesia": "dari",
+          "status": "tepat"
+        },
+        {
+          "pegon": "حدث",
+          "latin": "hadas",
+          "aksara": "ᮠᮓᮞ᮪",
+          "indonesia": "hadas",
+          "status": "tepat"
+        },
+        {
+          "pegon": "فرض",
+          "latin": "fardu",
+          "aksara": "ᮖᮁᮓᮥ",
+          "indonesia": "fardu (wajib)",
+          "status": "tepat"
+        },
+        {
+          "pegon": "كرن",
+          "latin": "karana",
+          "aksara": "ᮊᮛᮔ",
+          "indonesia": "karena",
+          "status": "tepat"
+        },
+        {
+          "pegon": "الله",
+          "latin": "Allah",
+          "aksara": "ᮃᮜ᮪ᮜᮂ",
+          "indonesia": "Allah",
+          "status": "tepat"
+        }
+      ]
+    }
+  ]
+}
