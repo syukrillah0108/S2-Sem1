@@ -2,9 +2,14 @@
   "dokumen": "Foto HP halaman catatan pelajaran fikih (hlm. 5), tulisan tangan aksara Arab Pegon, bahasa Sunda. File IMG_20261129_081155.jpg (diambil 29 Nov 2026).",
   "file_master": "IMG_20261129_081155.jpg",
   "sha256": "b642d1fa7a194f249271952b5e8f81642ab8c3161aa903d5ae8794128a9c5256",
-  "diproses": "2026-12-03T13:09:37",
+  "diproses": "2026-12-05T10:12:39",
   "alat": "Tesseract 5.5.0 (ara), OpenCV 4.13.0",
   "alur": "Per baris — D. Normalisasi + Otsu + koreksi kamus/rasm",
+  "acuan": "data/ground_truth_pegon.json",
+  "kamus": {
+    "file": "data/kamus_koreksi_pegon.json",
+    "jumlah_kata": 18
+  },
   "evaluasi_6_baris": {
     "0. OCR mentah (satu blok, psm 3)": {
       "CER": 0.5551,

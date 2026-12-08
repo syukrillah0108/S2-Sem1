@@ -1,0 +1,25 @@
+{
+  "keterangan": "Kamus ejaan Pegon untuk koreksi OCR di CaseStudy_OCR_Pegon_Sunda.ipynb (bagian 5). Hanya ejaan, tanpa bacaan Latin atau arti.",
+  "aturan": "Kata OCR diganti dengan entri kamus hanya jika kerangka hurufnya tanpa titik (rasm) sama persis dengan TEPAT SATU entri, dan kata itu belum ada di kamus. Dua entri dengan kerangka yang sama saling meniadakan (tidak pernah dipakai mengoreksi).",
+  "cara_mengubah": "Tambah atau hapus kata di daftar 'kata' (satu kata Pegon per entri, tanpa spasi), simpan, lalu jalankan ulang notebook dari awal.",
+  "kata": [
+    "اري",
+    "ايت",
+    "ۑايت",
+    "انو",
+    "كان",
+    "دوا",
+    "اي",
+    "ايا",
+    "فصل",
+    "فركرا",
+    "حدث",
+    "وضو",
+    "نية",
+    "فرض",
+    "ادوس",
+    "لتيك",
+    "كدي",
+    "بكيان"
+  ]
+}
