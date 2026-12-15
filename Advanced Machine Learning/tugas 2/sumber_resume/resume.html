@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Resume Video Gradient Boosting</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="cover">
+<p class="kicker">
+Tugas · Advanced Machine Learning
+</p>
+<h1 id="resume-video-gradient-boosting">Resume Video Gradient
+Boosting</h1>
+<p class="subtitle">
+StatQuest with Josh Starmer — <i>Gradient Boost</i> Part 1 (Regression
+Main Ideas), Part 2 (Regression Details), Part 3 (Classification)
+</p>
+<table class="anggota">
+<thead>
+<tr>
+<th>
+No
+</th>
+<th>
+Nama
+</th>
+<th>
+NIM
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+1
+</td>
+<td>
+Ida Bagus Gede Wahyu Suyoga
+</td>
+<td>
+262011026
+</td>
+</tr>
+<tr>
+<td>
+2
+</td>
+<td>
+Shri Khubayan Kusuma
+</td>
+<td>
+262011037
+</td>
+</tr>
+<tr>
+<td>
+3
+</td>
+<td>
+Syukrillah
+</td>
+<td>
+26201104
+</td>
+</tr>
+</tbody>
+</table>
+<p class="meta">
+<b>Dosen pengampu:</b> Assoc. Prof. Dr. Gede Angga Pradipta, S.T.,
+M.Eng.<br> Program Studi Magister Sistem Informasi · ITB STIKOM Bali ·
+Desember 2026
+</p>
+</div>
+<h2 id="pendahuluan">1. Pendahuluan</h2>
+<p><em>Gradient Boosting</em> adalah metode <em>ensemble</em> yang
+membangun model prediksi secara <strong>bertahap</strong>. Model dimulai
+dari satu tebakan sederhana. Setiap langkah lalu menambahkan satu pohon
+keputusan kecil yang belajar dari <strong>kesalahan (residual)</strong>
+model sebelumnya. Kontribusi tiap pohon diperkecil dengan <em>learning
+rate</em>, sehingga model bergerak ke jawaban yang benar lewat banyak
+langkah kecil.</p>
+<p>Video StatQuest yang dipelajari terdiri atas tiga bagian:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>Judul</th>
+<th>Durasi</th>
+<th>Fokus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Part 1</td>
+<td><em>Regression Main Ideas</em></td>
+<td>±15 menit</td>
+<td>Intuisi gradient boost untuk memprediksi nilai kontinu (berat
+badan)</td>
+</tr>
+<tr>
+<td>Part 2</td>
+<td><em>Regression Details</em></td>
+<td>±26 menit</td>
+<td>Algoritma asli langkah demi langkah beserta matematikanya</td>
+</tr>
+<tr>
+<td>Part 3</td>
+<td><em>Classification</em></td>
+<td>±16 menit</td>
+<td>Gradient boost untuk klasifikasi (suka film <em>Troll 2</em> atau
+tidak)</td>
+</tr>
+</tbody>
+</table>
+<p>Video mengasumsikan penonton sudah memahami <em>decision tree</em>,
+AdaBoost, <em>bias–variance trade-off</em>, regresi logistik, dan
+<em>gradient descent</em>. Menurut video, algoritma gradient boost
+tampak rumit karena bisa dikonfigurasi dengan banyak cara. Pada
+praktiknya, ±99% penggunaan hanya memakai satu konfigurasi untuk regresi
+dan satu untuk klasifikasi. Kedua konfigurasi itulah yang dibahas.</p>
+<h2 id="part-1-ide-utama-gradient-boost-untuk-regresi">2. Part 1 — Ide
+Utama Gradient Boost untuk Regresi</h2>
+<h3 id="perbandingan-dengan-adaboost">2.1 Perbandingan dengan
+AdaBoost</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>AdaBoost</th>
+<th>Gradient Boost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Titik awal</td>
+<td>Langsung membuat <em>stump</em> (pohon 1 cabang)</td>
+<td>Satu <strong>daun</strong> berisi tebakan awal (rata-rata)</td>
+</tr>
+<tr>
+<td>Ukuran pohon</td>
+<td>Hanya <em>stump</em></td>
+<td>Lebih besar dari stump, tetapi tetap dibatasi (contoh: 4 daun;
+praktik 8–32 daun)</td>
+</tr>
+<tr>
+<td>Dasar pohon berikutnya</td>
+<td>Kesalahan pohon sebelumnya</td>
+<td>Kesalahan (residual) pohon sebelumnya</td>
+</tr>
+<tr>
+<td>Bobot pohon</td>
+<td>Berbeda-beda (<em>amount of say</em> sesuai kinerja)</td>
+<td><strong>Sama</strong> untuk semua pohon (<em>learning
+rate</em>)</td>
+</tr>
+<tr>
+<td>Berhenti</td>
+<td>Jumlah stump tercapai / fit sempurna</td>
+<td>Jumlah pohon tercapai / pohon tambahan tidak memperbaiki fit</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="langkah-langkah-contoh-memprediksi-berat-dari-tinggi-warna-favorit-dan-gender-6-orang">2.2
+Langkah-langkah (contoh: memprediksi berat dari tinggi, warna favorit,
+dan gender 6 orang)</h3>
+<ol type="1">
+<li><strong>Tebakan awal.</strong> Untuk regresi, tebakan pertama adalah
+rata-rata berat, yaitu <strong>71,2 kg</strong> untuk semua orang.</li>
+<li><strong>Hitung pseudo-residual</strong>, yaitu selisih nilai
+observasi dan prediksi. Contoh orang pertama:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>88</mn><mo>−</mo><mn>71,2</mn><mo>=</mo><mn>16,8</mn></mrow><annotation encoding="application/x-tex">88 - 71{,}2 = 16{,}8</annotation></semantics></math>.
+Istilah <em>pseudo</em> mengingatkan bahwa ini gradient boost, bukan
+regresi linear.</li>
+<li><strong>Bangun pohon untuk memprediksi residual</strong> (bukan
+berat aslinya) dengan fitur tinggi, warna, dan gender. Jumlah daun
+dibatasi, sehingga daun lebih sedikit daripada residual. Bila beberapa
+residual jatuh ke daun yang sama, nilainya diganti dengan
+<strong>rata-ratanya</strong>.</li>
+<li><strong>Gabungkan daun awal dan pohon.</strong> Tanpa pengecilan,
+prediksi orang pertama menjadi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>71,2</mn><mo>+</mo><mn>16,8</mn><mo>=</mo><mn>88</mn></mrow><annotation encoding="application/x-tex">71{,}2 + 16{,}8 = 88</annotation></semantics></math>,
+persis sama dengan observasi. Hasil ini justru buruk: model terlalu pas
+dengan data latih (<em>bias</em> rendah, <em>variance</em> tinggi).</li>
+<li><strong>Gunakan <em>learning rate</em>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>,
+antara 0 dan 1)</strong> untuk memperkecil kontribusi pohon. Dengan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>0,1</mn></mrow><annotation encoding="application/x-tex">\nu = 0{,}1</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>71,2</mn><mo>+</mo><mn>0,1</mn><mo>×</mo><mn>16,8</mn><mo>=</mo><mn>72,9</mn></mrow><annotation encoding="application/x-tex">71{,}2 + 0{,}1 \times 16{,}8 = 72{,}9</annotation></semantics></math>.
+Prediksi ini sedikit lebih dekat ke 88 daripada 71,2. Menurut Jerome
+Friedman, penemu gradient boost, banyak langkah kecil ke arah yang benar
+menghasilkan prediksi yang lebih baik pada data uji (variance lebih
+rendah).</li>
+<li><strong>Ulangi.</strong> Hitung residual baru dari prediksi terbaru
+(orang pertama:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>88</mn><mo>−</mo><mn>72,9</mn><mo>=</mo><mn>15,1</mn></mrow><annotation encoding="application/x-tex">88 - 72{,}9 = 15{,}1</annotation></semantics></math>),
+lalu bangun pohon baru. Setelah dua pohon:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>71,2</mn><mo>+</mo><mn>0,1</mn><mo stretchy="false" form="prefix">(</mo><mn>16,8</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0,1</mn><mo stretchy="false" form="prefix">(</mo><mn>15,1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>74,4</mn></mrow><annotation encoding="application/x-tex">71{,}2 + 0{,}1(16{,}8) + 0{,}1(15{,}1) = 74{,}4</annotation></semantics></math>.
+Setiap pohon yang ditambahkan membuat residual makin kecil.</li>
+<li><strong>Berhenti</strong> saat jumlah pohon maksimum tercapai atau
+penambahan pohon tidak lagi mengecilkan residual secara berarti.</li>
+<li><strong>Prediksi data baru</strong>: tebakan awal +
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>×</mo></mrow><annotation encoding="application/x-tex">\nu \times</annotation></semantics></math>
+output pohon 1 +
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>×</mo></mrow><annotation encoding="application/x-tex">\nu \times</annotation></semantics></math>
+output pohon 2 + … Pada contoh video, hasilnya 70 kg.</li>
+</ol>
+<figure>
+<img src="../gambar/toy_regresi_residual.png"
+alt="Replikasi contoh Part 1 di notebook kelompok: residual setiap orang mengecil setiap kali pohon ditambahkan (kiri). Dengan learning rate 1,0, data latih langsung pas sempurna (kanan), gejala overfitting yang dihindari dengan learning rate kecil." />
+<figcaption aria-hidden="true">Replikasi contoh Part 1 di notebook
+kelompok: residual setiap orang mengecil setiap kali pohon ditambahkan
+(kiri). Dengan learning rate 1,0, data latih langsung pas sempurna
+(kanan), gejala <em>overfitting</em> yang dihindari dengan learning rate
+kecil.</figcaption>
+</figure>
+<h2 id="part-2-detail-algoritma-gradient-boost-untuk-regresi">3. Part 2
+— Detail Algoritma Gradient Boost untuk Regresi</h2>
+<p>Part 2 membahas algoritma asli secara formal dengan data yang lebih
+kecil: tinggi, warna favorit, gender, dan berat <strong>3 orang</strong>
+(88, 76, dan 56 kg). Karena hanya ada 3 sampel, pohon yang dipakai
+berupa <em>stump</em> (2 daun). Pada praktiknya gradient boost memakai
+pohon yang lebih besar.</p>
+<h3 id="input-data-dan-loss-function-yang-dapat-diturunkan">3.1 Input:
+data dan <em>loss function</em> yang dapat diturunkan</h3>
+<p>Data ditulis sebagai
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><msubsup><mo stretchy="false" form="postfix">}</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup></mrow><annotation encoding="application/x-tex">\{(x_i, y_i)\}_{i=1}^{n}</annotation></semantics></math>.
+Di sini
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>
+adalah baris fitur,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">y_i</annotation></semantics></math>
+adalah berat, dan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n = 3</annotation></semantics></math>.
+<em>Loss function</em> yang paling umum untuk regresi adalah</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">L\big(y_i, F(x_i)\big) = \tfrac{1}{2}\big(y_i - F(x_i)\big)^2 .</annotation></semantics></math></p>
+<p>Tanpa
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math>,
+rumus ini sama dengan <em>squared residual</em> pada regresi linear.
+Faktor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math>
+tidak mengubah model mana yang terbaik. Faktor itu dipakai karena
+turunannya menjadi sederhana: dengan <em>chain rule</em>, angka 2 hasil
+penurunan saling menghapus dengan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math>,
+sehingga</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><mi>F</mi></mrow></mfrac><mo>=</mo><mi>−</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\frac{\partial L}{\partial F} = -\big(y_i - F(x_i)\big),</annotation></semantics></math></p>
+<p>yaitu <strong>residual negatif</strong>. Gradient boost sering
+memakai turunan ini.</p>
+<h3 id="langkah-1-inisialisasi-model-dengan-nilai-konstan">3.2 Langkah 1
+— Inisialisasi model dengan nilai konstan</h3>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi>arg</mi><mo>&#8289;</mo></mrow><munder><mi>min</mi><mi>γ</mi></munder><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>L</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><mi>γ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_0(x) = \arg\min_{\gamma} \sum_{i=1}^{n} L(y_i, \gamma)</annotation></semantics></math></p>
+<p>Kita mencari satu nilai prediksi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>
+yang meminimalkan total loss. Turunan dijumlahkan dan disamakan dengan
+nol, sehingga
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>
+= <strong>rata-rata</strong> observasi. Pada contoh,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>73,3</mn></mrow><annotation encoding="application/x-tex">F_0(x) = 73{,}3</annotation></semantics></math>,
+berupa satu daun yang memprediksi semua orang berberat 73,3 kg.</p>
+<h3 id="langkah-2-loop-membuat-pohon-m-1-dots-m-praktik-umum-m-100">3.3
+Langkah 2 — <em>Loop</em> membuat pohon,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">m = 1, \dots, M</annotation></semantics></math>
+(praktik umum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">M = 100</annotation></semantics></math>)</h3>
+<h4 id="a-hitung-pseudo-residual">(A) Hitung pseudo-residual</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>i</mi><mi>m</mi></mrow></msub><mo>=</mo><mi>−</mi><msub><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi>∂</mi><mi>L</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow><mrow><mi>∂</mi><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi>F</mi><mo>=</mo><msub><mi>F</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mi>F</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r_{im} = -\left[\frac{\partial L\big(y_i, F(x_i)\big)}{\partial F(x_i)}\right]_{F = F_{m-1}} = y_i - F_{m-1}(x_i)</annotation></semantics></math></p>
+<p>Untuk
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m = 1</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mn>1,1</mn></mrow></msub><mo>=</mo><mn>88</mn><mo>−</mo><mn>73,3</mn><mo>=</mo><mn>14,7</mn></mrow><annotation encoding="application/x-tex">r_{1,1} = 88 - 73{,}3 = 14{,}7</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mn>2,1</mn></mrow></msub><mo>=</mo><mn>2,7</mn></mrow><annotation encoding="application/x-tex">r_{2,1} = 2{,}7</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mn>3,1</mn></mrow></msub><mo>=</mo><mi>−</mi><mn>17,3</mn></mrow><annotation encoding="application/x-tex">r_{3,1} = -17{,}3</annotation></semantics></math>.
+<strong>Turunan inilah “gradient” yang menjadi nama metode.</strong>
+Dengan loss ini hasilnya residual biasa. Dengan loss lain hasilnya hanya
+<em>mirip</em> residual, sehingga disebut <em>pseudo-residual</em>.</p>
+<h4 id="b-latih-pohon-regresi-ke-r_im">(B) Latih pohon regresi ke
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mrow><mi>i</mi><mi>m</mi></mrow></msub><annotation encoding="application/x-tex">r_{im}</annotation></semantics></math></h4>
+<p>Setiap daun diberi label sebagai <em>terminal region</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mi>j</mi><mi>m</mi></mrow></msub><annotation encoding="application/x-tex">R_{jm}</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>J</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">j = 1, \dots, J_m</annotation></semantics></math>).
+Pada contoh, orang ke-3 (tinggi &lt; 1,55) masuk ke
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mn>1,1</mn></mrow></msub><annotation encoding="application/x-tex">R_{1,1}</annotation></semantics></math>,
+sedangkan orang ke-1 dan ke-2 masuk ke
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mrow><mn>2,1</mn></mrow></msub><annotation encoding="application/x-tex">R_{2,1}</annotation></semantics></math>.</p>
+<h4 id="c-hitung-nilai-output-setiap-daun">(C) Hitung nilai output
+setiap daun</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mrow><mi>j</mi><mi>m</mi></mrow></msub><mo>=</mo><mrow><mi>arg</mi><mo>&#8289;</mo></mrow><munder><mi>min</mi><mi>γ</mi></munder><munder><mo>∑</mo><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>R</mi><mrow><mi>j</mi><mi>m</mi></mrow></msub></mrow></munder><mi>L</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><msub><mi>F</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>γ</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\gamma_{jm} = \arg\min_{\gamma} \sum_{x_i \in R_{jm}} L\big(y_i, F_{m-1}(x_i) + \gamma\big)</annotation></semantics></math></p>
+<p>Langkah ini mirip Langkah 1, dengan dua perbedaan: prediksi
+sebelumnya ikut diperhitungkan, dan penjumlahan hanya mencakup sampel di
+daun tersebut. Untuk loss kuadrat, solusinya adalah <strong>rata-rata
+residual di daun</strong>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mrow><mn>1,1</mn></mrow></msub><mo>=</mo><mi>−</mi><mn>17,3</mn></mrow><annotation encoding="application/x-tex">\gamma_{1,1} = -17{,}3</annotation></semantics></math>
+dan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mrow><mn>2,1</mn></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>14,7</mn><mo>+</mo><mn>2,7</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>8,7</mn></mrow><annotation encoding="application/x-tex">\gamma_{2,1} = (14{,}7 + 2{,}7)/2 = 8{,}7</annotation></semantics></math>.</p>
+<h4 id="d-perbarui-prediksi">(D) Perbarui prediksi</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>F</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ν</mi><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>J</mi><mi>m</mi></msub></munderover><msub><mi>γ</mi><mrow><mi>j</mi><mi>m</mi></mrow></msub><mspace width="0.167em"></mspace><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>∈</mo><msub><mi>R</mi><mrow><mi>j</mi><mi>m</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_m(x) = F_{m-1}(x) + \nu \sum_{j=1}^{J_m} \gamma_{jm}\, I(x \in R_{jm})</annotation></semantics></math></p>
+<p>Dengan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>0,1</mn></mrow><annotation encoding="application/x-tex">\nu = 0{,}1</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>73,3</mn><mo>+</mo><mn>0,1</mn><mo>×</mo><mn>8,7</mn><mo>=</mo><mn>74,2</mn></mrow><annotation encoding="application/x-tex">F_1(x_1) = 73{,}3 + 0{,}1 \times 8{,}7 = 74{,}2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>74,2</mn></mrow><annotation encoding="application/x-tex">F_1(x_2) = 74{,}2</annotation></semantics></math>,
+dan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>73,3</mn><mo>+</mo><mn>0,1</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>17,3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>71,6</mn></mrow><annotation encoding="application/x-tex">F_1(x_3) = 73{,}3 + 0{,}1 \times (-17{,}3) = 71{,}6</annotation></semantics></math>.
+Ketiga prediksi lebih dekat ke nilai observasi. Langkah A–D lalu diulang
+untuk
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>3</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>…</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>M</mi></mrow><annotation encoding="application/x-tex">m = 2,\ 3,\ \dots,\ M</annotation></semantics></math>.</p>
+<h3 id="langkah-3-output">3.4 Langkah 3 — Output</h3>
+<p>Output algoritma adalah
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_M(x)</annotation></semantics></math>.
+Dengan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">M = 2</annotation></semantics></math>,
+prediksi untuk orang baru adalah
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>73,3</mn><mo>+</mo><mn>0,1</mn><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>17,3</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0,1</mn><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>15,6</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>70</mn></mrow><annotation encoding="application/x-tex">73{,}3 + 0{,}1(-17{,}3) + 0{,}1(-15{,}6) \approx 70</annotation></semantics></math>
+kg.</p>
+<h2 id="part-3-gradient-boost-untuk-klasifikasi">4. Part 3 — Gradient
+Boost untuk Klasifikasi</h2>
+<p>Contoh Part 3 memakai data 6 orang (suka popcorn, umur, warna
+favorit). Target-nya adalah apakah orang itu menyukai film <em>Troll
+2</em>: 4 orang suka dan 2 tidak. Klasifikasi dengan gradient boost
+banyak kemiripannya dengan <strong>regresi logistik</strong>.</p>
+<ol type="1">
+<li><strong>Prediksi awal = log(odds)</strong>, padanan “rata-rata”
+dalam regresi logistik:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0,69</mn></mrow><annotation encoding="application/x-tex">\log(4/2) = 0{,}69</annotation></semantics></math>.</li>
+<li><strong>Ubah ke probabilitas</strong> dengan fungsi logistik:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">odds</mtext><mo stretchy="false" form="postfix">)</mo></mrow></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">odds</mtext><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow></mfrac><mo>=</mo><mn>0,67</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">p = \frac{e^{\log(\text{odds})}}{1 + e^{\log(\text{odds})}} = 0{,}67.</annotation></semantics></math>
+Karena
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>0,5</mn></mrow><annotation encoding="application/x-tex">p &gt; 0{,}5</annotation></semantics></math>,
+semua orang diklasifikasikan “suka <em>Troll 2</em>”. Ambang 0,5 umum
+dipakai, tetapi nilai lain juga boleh (lihat ROC dan AUC).</li>
+<li><strong>Pseudo-residual</strong> = observasi − probabilitas
+prediksi. Observasi bernilai 1 (suka) atau 0 (tidak), sehingga
+residualnya
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0,7</mn><mo>=</mo><mn>0,3</mn></mrow><annotation encoding="application/x-tex">1 - 0{,}7 = 0{,}3</annotation></semantics></math>
+atau
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>−</mo><mn>0,7</mn><mo>=</mo><mi>−</mi><mn>0,7</mn></mrow><annotation encoding="application/x-tex">0 - 0{,}7 = -0{,}7</annotation></semantics></math>
+(video membulatkan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+menjadi 0,7).</li>
+<li><strong>Bangun pohon</strong> dengan fitur popcorn, umur, dan warna
+untuk memprediksi residual. Pada contoh, pohon dibatasi 3 daun (praktik
+8–32).</li>
+<li><strong>Nilai output daun perlu ditransformasi.</strong> Prediksi
+model berada dalam satuan log(odds), sedangkan residual berasal dari
+probabilitas, sehingga keduanya tidak bisa langsung dijumlahkan.
+Transformasi yang paling umum:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>j</mi></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>R</mi><mi>j</mi></msub></mrow></munder><msub><mi>r</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>R</mi><mi>j</mi></msub></mrow></munder><msub><mi>p</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\gamma_j = \frac{\sum_{i \in R_j} r_i}{\sum_{i \in R_j} p_i\,(1 - p_i)}</annotation></semantics></math>
+Pembilangnya adalah jumlah residual di daun. Penyebutnya adalah jumlah
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_i(1-p_i)</annotation></semantics></math>,
+dengan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math>
+= probabilitas prediksi <strong>sebelumnya</strong> untuk sampel
+tersebut. Penurunan rumus ini dibahas pada Part 4. Contoh dari video:
+<ul>
+<li>daun dengan satu residual:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mi>−</mi><mn>0,7</mn></mrow><mrow><mn>0,7</mn><mo>×</mo><mn>0,3</mn></mrow></mfrac></mstyle><mo>=</mo><mi>−</mi><mn>3,3</mn></mrow><annotation encoding="application/x-tex">\dfrac{-0{,}7}{0{,}7 \times 0{,}3} = -3{,}3</annotation></semantics></math>;</li>
+<li>daun dengan dua residual menghasilkan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>;</li>
+<li>daun dengan tiga residual menghasilkan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1,4</mn></mrow><annotation encoding="application/x-tex">1{,}4</annotation></semantics></math>.</li>
+</ul></li>
+<li><strong>Perbarui log(odds)</strong> dengan <em>learning rate</em>.
+Video memakai
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>0,8</mn></mrow><annotation encoding="application/x-tex">\nu = 0{,}8</annotation></semantics></math>
+agar efeknya terlihat; yang umum dipakai adalah 0,1.
+<ul>
+<li>Orang pertama:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0,7</mn><mo>+</mo><mn>0,8</mn><mo>×</mo><mn>1,4</mn><mo>=</mo><mn>1,8</mn></mrow><annotation encoding="application/x-tex">0{,}7 + 0{,}8 \times 1{,}4 = 1{,}8</annotation></semantics></math>,
+menjadi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0,9</mn></mrow><annotation encoding="application/x-tex">p = 0{,}9</annotation></semantics></math>.
+Ini langkah kecil ke arah yang benar.</li>
+<li>Orang kedua:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0,7</mn><mo>+</mo><mn>0,8</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>0,1</mn></mrow><annotation encoding="application/x-tex">0{,}7 + 0{,}8 \times (-1) = -0{,}1</annotation></semantics></math>,
+menjadi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0,5</mn></mrow><annotation encoding="application/x-tex">p = 0{,}5</annotation></semantics></math>.
+Prediksi ini justru <strong>lebih buruk</strong>, dan ini salah satu
+alasan dibutuhkan banyak pohon, bukan satu.</li>
+</ul></li>
+<li><strong>Ulangi.</strong> Hitung residual baru dari probabilitas
+terbaru, yang kini berbeda untuk setiap orang, lalu bangun pohon kedua.
+Rumus daun kini memakai probabilitas terakhir masing-masing sampel. Pada
+contoh, output daun pohon kedua antara lain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>
+dan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0,6</mn></mrow><annotation encoding="application/x-tex">0{,}6</annotation></semantics></math>.
+Proses diulang sampai jumlah pohon maksimum tercapai atau residual
+menjadi sangat kecil.</li>
+<li><strong>Klasifikasi data baru</strong>: log(odds) = daun awal +
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>×</mo></mrow><annotation encoding="application/x-tex">\nu \times</annotation></semantics></math>
+output pohon 1 +
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>×</mo></mrow><annotation encoding="application/x-tex">\nu \times</annotation></semantics></math>
+output pohon 2 =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2,3</mn></mrow><annotation encoding="application/x-tex">2{,}3</annotation></semantics></math>,
+menjadi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0,9</mn><mo>&gt;</mo><mn>0,5</mn></mrow><annotation encoding="application/x-tex">p = 0{,}9 &gt; 0{,}5</annotation></semantics></math>,
+sehingga orang tersebut diklasifikasikan <strong>suka <em>Troll
+2</em></strong>.</li>
+</ol>
+<h2 id="ringkasan-regresi-vs-klasifikasi">5. Ringkasan: Regresi vs
+Klasifikasi</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Regresi</th>
+<th>Klasifikasi (biner)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loss function</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>F</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tfrac12(y - F)^2</annotation></semantics></math></td>
+<td><em>negative log-likelihood</em> (regresi logistik)</td>
+</tr>
+<tr>
+<td>Prediksi awal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mn>0</mn></msub><annotation encoding="application/x-tex">F_0</annotation></semantics></math></td>
+<td>rata-rata
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">odds</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi>log</mi><mo>&#8289;</mo></mrow><mfrac><mrow><mi>#</mi><mtext mathvariant="normal">positif</mtext></mrow><mrow><mi>#</mi><mtext mathvariant="normal">negatif</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\log(\text{odds}) = \log\frac{\#\text{positif}}{\#\text{negatif}}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Pseudo-residual</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><msub><mi>F</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y - F_{m-1}(x)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">y - p</annotation></semantics></math>,
+dengan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p = \sigma(F_{m-1}(x))</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Output daun
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>γ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\gamma_j</annotation></semantics></math></td>
+<td>rata-rata residual di daun</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>r</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mi>/</mi><mspace width="0.167em"></mspace><mo>∑</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum r_i \,/\, \sum p_i(1-p_i)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Update</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>=</mo><msub><mi>F</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>ν</mi><mi>γ</mi></mrow><annotation encoding="application/x-tex">F_m = F_{m-1} + \nu\gamma</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>=</mo><msub><mi>F</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>ν</mi><mi>γ</mi></mrow><annotation encoding="application/x-tex">F_m = F_{m-1} + \nu\gamma</annotation></semantics></math>
+(satuan log-odds)</td>
+</tr>
+<tr>
+<td>Prediksi akhir</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_M(x)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><msup><mi>e</mi><msub><mi>F</mi><mi>M</mi></msub></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><msub><mi>F</mi><mi>M</mi></msub></msup></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">p = \dfrac{e^{F_M}}{1+e^{F_M}}</annotation></semantics></math>,
+kelas positif jika
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo></mrow><annotation encoding="application/x-tex">p &gt;</annotation></semantics></math>
+ambang</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hyperparameter utama</strong> yang disebut di video:</p>
+<ul>
+<li>jumlah pohon
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>,
+umumnya 100 atau lebih;</li>
+<li><em>learning rate</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>,
+umumnya 0,1 (nilai kecil = langkah kecil yang lebih stabil);</li>
+<li>jumlah daun maksimum per pohon, umumnya 8–32;</li>
+<li>ambang klasifikasi, umumnya 0,5.</li>
+</ul>
+<h2 id="penerapan-pada-dataset-ringkasan-implementasi">6. Penerapan pada
+Dataset (ringkasan implementasi)</h2>
+<p>Algoritma di atas diimplementasikan dari nol dalam Python (notebook
+<code>Gradient_Boosting_Bank_Marketing.ipynb</code>) dan diterapkan pada
+dataset <strong>UCI Bank Marketing</strong> (<code>bank-full.csv</code>,
+45.211 nasabah; target: berlangganan deposito berjangka, ±11,7% “yes”).
+Fitur <code>duration</code> dibuang karena baru diketahui setelah
+telepon selesai, sehingga bocor ke target.</p>
+<ul>
+<li><strong>Validasi implementasi.</strong> Pada data contoh di video,
+notebook menghasilkan angka yang sama: 71,2 → 72,9 → 74,4 (Part 1); 74,2
+/ 74,2 / 71,6 (Part 2); log(odds) 0,69 dan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0,67</mn></mrow><annotation encoding="application/x-tex">p = 0{,}67</annotation></semantics></math>
+(Part 3). Pada Bank Marketing, probabilitasnya identik dengan
+<code>GradientBoostingClassifier</code> scikit-learn (selisih maksimum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8 \times 10^{-15}</annotation></semantics></math>).</li>
+<li><strong>Pengaruh learning rate</strong> (gambar di bawah). Dengan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>1,0</mn></mrow><annotation encoding="application/x-tex">\nu = 1{,}0</annotation></semantics></math>,
+model langsung overfit. Dengan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>0,1</mn></mrow><annotation encoding="application/x-tex">\nu = 0{,}1</annotation></semantics></math>,
+log-loss validasi terendah tercapai setelah ±200 pohon. Hasil ini
+sejalan dengan pesan video tentang langkah-langkah kecil.</li>
+<li><strong>Hasil uji</strong> (20% data, ambang dipilih dari data
+validasi):</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>ROC-AUC</th>
+<th>PR-AUC</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dummy (proporsi kelas)</td>
+<td>0,500</td>
+<td>0,117</td>
+<td>0,000</td>
+</tr>
+<tr>
+<td>Regresi logistik</td>
+<td>0,772</td>
+<td>0,411</td>
+<td>0,453</td>
+</tr>
+<tr>
+<td><strong>Gradient boosting (implementasi sendiri; 93 pohon, 16 daun,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+= 0,1)</strong></td>
+<td><strong>0,802</strong></td>
+<td><strong>0,458</strong></td>
+<td><strong>0,500</strong></td>
+</tr>
+<tr>
+<td>XGBoost (parameter sama)</td>
+<td>0,802</td>
+<td>0,469</td>
+<td>0,503</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="../gambar/bank_learning_rate.png"
+alt="Log-loss data latih dan validasi Bank Marketing terhadap jumlah pohon untuk beberapa learning rate. Learning rate 1,0 langsung keluar dari grafik karena overfit." />
+<figcaption aria-hidden="true">Log-loss data latih dan validasi Bank
+Marketing terhadap jumlah pohon untuk beberapa learning rate. Learning
+rate 1,0 langsung keluar dari grafik karena overfit.</figcaption>
+</figure>
+<h2 id="kesimpulan">7. Kesimpulan</h2>
+<ol type="1">
+<li>Gradient boosting membangun model secara aditif: <strong>daun
+awal</strong> (rata-rata atau log-odds), lalu <strong>pohon-pohon
+kecil</strong> yang masing-masing memprediksi residual model sebelumnya.
+Setiap pohon dikalikan <em>learning rate</em> yang sama.</li>
+<li>Nama <em>gradient</em> berasal dari pseudo-residual, yaitu turunan
+negatif <em>loss function</em> terhadap prediksi. Karena itu algoritma
+yang sama dapat dipakai untuk regresi maupun klasifikasi cukup dengan
+mengganti loss function.</li>
+<li>Untuk regresi, output daun = rata-rata residual. Untuk klasifikasi,
+output daun perlu ditransformasi menjadi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>r</mi><mi>/</mi><mo>∑</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum r / \sum p(1-p)</annotation></semantics></math>
+agar berada dalam satuan log(odds).</li>
+<li><em>Learning rate</em> kecil dan banyak pohon menukar kecepatan
+dengan generalisasi yang lebih baik. Ukuran pohon dibatasi (8–32 daun)
+agar setiap pohon tetap <em>weak learner</em>.</li>
+</ol>
+<h2 id="referensi">Referensi</h2>
+<ol type="1">
+<li>Starmer, J. <em>Gradient Boost Part 1 (of 4): Regression Main
+Ideas</em>. StatQuest with Josh Starmer [video], YouTube.</li>
+<li>Starmer, J. <em>Gradient Boost Part 2 (of 4): Regression
+Details</em>. StatQuest with Josh Starmer [video], YouTube.</li>
+<li>Starmer, J. <em>Gradient Boost Part 3 (of 4): Classification</em>.
+StatQuest with Josh Starmer [video], YouTube.</li>
+<li>Friedman, J. H. (2001). Greedy function approximation: A gradient
+boosting machine. <em>Annals of Statistics</em>, 29(5), 1189–1232.</li>
+<li>Moro, S., Cortez, P., &amp; Rita, P. (2014). A data-driven approach
+to predict the success of bank telemarketing. <em>Decision Support
+Systems</em>, 62, 22–31.</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,30 @@
+@page { size: A4; margin: 20mm 20mm 20mm 20mm;
+  @bottom-right { content: counter(page); font: 9pt "DejaVu Sans", sans-serif; color: #777; } }
+@page :first { @bottom-right { content: none; } }
+html { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.5pt; line-height: 1.5; color: #1d232b; }
+body { margin: 0; max-width: none; }
+h1, h2, h3, h4, .kicker, th, figcaption, .meta { font-family: "DejaVu Sans", sans-serif; }
+h2 { font-size: 14pt; color: #12385f; border-bottom: 1.5px solid #12385f; padding-bottom: 3px; margin: 22px 0 8px; break-after: avoid; }
+h3 { font-size: 11.5pt; color: #1f4f80; margin: 14px 0 6px; break-after: avoid; }
+p, li { text-align: left; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.5pt; }
+tr { break-inside: avoid; }
+th { background: #12385f; color: #fff; font-weight: 600; text-align: left; padding: 5px 7px; font-size: 9pt; }
+td { border-bottom: 1px solid #d5dbe2; padding: 4px 7px; vertical-align: top; text-align: left; }
+tr:nth-child(even) td { background: #f3f6f9; }
+figure { margin: 12px 0; break-inside: avoid; text-align: center; }
+figure img { width: 88%; }
+figcaption { font-size: 8.5pt; color: #4a5562; text-align: left; margin-top: 4px; }
+math { font-size: 1.05em; }
+math[display="block"] { margin: 6px 0; }
+code { font-size: 9pt; background: #eef2f6; padding: 0 3px; border-radius: 2px; }
+/* sampul */
+.cover { height: 247mm; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+.cover .kicker { text-transform: uppercase; letter-spacing: 2px; color: #1f4f80; font-size: 10pt; margin: 0; text-align: left; }
+.cover h1 { font-size: 30pt; color: #12385f; line-height: 1.15; margin: 10px 0 14px; border-left: 6px solid #e0892b; padding-left: 14px; }
+.cover .subtitle { font-size: 11.5pt; color: #33404d; margin: 0 0 40px; text-align: left; }
+.cover table.anggota { width: 75%; font-size: 11pt; }
+.cover table.anggota td { padding: 7px 9px; }
+.cover .meta { margin-top: 36px; font-size: 10pt; line-height: 1.7; color: #33404d; text-align: left; }
+h4 { font-size: 10.5pt; color: #1d232b; margin: 10px 0 4px; break-after: avoid; }
